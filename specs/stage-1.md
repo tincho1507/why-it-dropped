@@ -32,7 +32,7 @@ Products: A-200, A-210, B-110, B-125, C-301, C-310, D-050, D-075, E-402, E-420, 
 
 `answers/cases.json` holds questions, correct codes, document ids and false leads.
 
-- `key_docs`: each one supports the cause by itself. Citing one of them is required.
+- `key_docs`: each one, together with the SQL data, proves the cause by itself. Citing one of them is required.
 - `supporting_docs`: useful context that does not prove the cause alone, such as a contract
   clause that permits an action nobody has yet taken. Citing only these does not count.
 
@@ -156,3 +156,55 @@ Ten cases with one run each give a coarse signal, not a publishable percentage.
 The code list has at least two plausible codes per visible symptom, so that SQL alone does
 not settle the answer. A model that guesses can still hit some by chance, especially in
 cases 2, 5 and 7, where the numbers narrow the options most.
+
+## Answer key review before part D
+
+All 60 documents were checked against the 8 cases with a cause. The same test was applied to
+every document, including those already marked as key: with this document and the SQL data
+alone, is every element of the cause code's definition established?
+
+### Changes
+
+| Case | Change | Reason |
+| --- | --- | --- |
+| 1 | DOC-014 becomes key | It states that Brightwell stopped deliveries over an unpaid invoice. It stays as the false lead of case 10, since it covers only the north. Found in the first run of case 1. |
+| 3 | DOC-041 becomes key | It records the change in terms, its start date and the only account affected. SQL shows that same account stops buying on that date. |
+| 8 | DOC-058 stops being key | It says the manufacturer refused a larger order and shared out what was left, but never that production ended for good. It becomes a supporting document. |
+
+### Borderline documents left out
+
+- DOC-033, case 2: with SQL it shows that the south went back to a replaced price, but not
+  that this was a mistake. A deliberate increase in one zone is not ruled out.
+- DOC-048, case 1: the clause allows a suspension but does not show that one happened.
+- DOC-006, case 1: it mentions weeks without Brightwell deliveries but gives no reason.
+
+### Does a single document tell the whole cause?
+
+| Case | Single document | Which |
+| --- | --- | --- |
+| 1 | Yes | DOC-014, DOC-012, DOC-037 |
+| 2 | Yes | DOC-005 |
+| 3 | Yes | DOC-018; DOC-041 needs SQL to show that the customer left |
+| 4 | Yes | DOC-009, DOC-045 |
+| 5 | Yes | DOC-031, DOC-052 |
+| 6 | Yes | DOC-039; DOC-003 needs SQL to link the towns to the north |
+| 7 | Yes | DOC-024, DOC-043 |
+| 8 | Yes | DOC-035 |
+
+No case requires joining two documents. Finding one good document is enough, which favours the
+single-search control.
+
+### Cases 9 and 10
+
+No document proves a cause. For case 9, DOC-047 is an open guess; the other documents that
+mention the F-015 cover its manual, photographs, supply contract and unchanged price. For case
+10, DOC-014 and DOC-021 cover only the north, while DOC-006 and DOC-049 show normal supply to
+the east.
+
+### Side effect
+
+DOC-014 and DOC-041 repeat words from their questions. Cases 1 and 3 still have key documents
+that do not, as do cases 5 and 6, but they no longer hold for every key document of the case.
+
+The answer key is frozen from the commit that adds this section. Errors found later are
+reported separately and not corrected.

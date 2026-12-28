@@ -6,7 +6,8 @@
       "correct_code": "supplier_delivery_hold",
       "key_docs": [
         "DOC-037",
-        "DOC-012"
+        "DOC-012",
+        "DOC-014"
       ],
       "supporting_docs": [
         "DOC-048"
@@ -42,11 +43,10 @@
       "question": "Why did sales in the east fall in February 2026?",
       "correct_code": "payment_terms_change",
       "key_docs": [
-        "DOC-018"
-      ],
-      "supporting_docs": [
+        "DOC-018",
         "DOC-041"
       ],
+      "supporting_docs": [],
       "false_leads": [
         {
           "doc_id": "DOC-029",
@@ -130,10 +130,11 @@
       "question": "Why did sales of the E-420 fall in May 2026?",
       "correct_code": "product_discontinued",
       "key_docs": [
-        "DOC-035",
+        "DOC-035"
+      ],
+      "supporting_docs": [
         "DOC-058"
       ],
-      "supporting_docs": [],
       "false_leads": [
         {
           "doc_id": "DOC-020",
