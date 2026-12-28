@@ -81,7 +81,7 @@ and the grading rules, without hints about the cases.
 ### Isolation
 
 - Answers live in `answers/`, outside the data folder. `read_doc` accepts an id, never a path.
-- The document index is a separate database file, so SQL cannot reach document text.
+- The document index is a separate in-memory database, so SQL cannot reach document text.
 - Read-only mode alone still allows `ATTACH` on other files, so `run_sql` must block it.
 
 ## Output
