@@ -1,6 +1,6 @@
 # Stage 1: ten cases, sixty documents, one simple agent
 
-Status: approved at stop 1, with the changes recorded under "Resolved ambiguities".
+Status: cases 1, 2, 4, 5, 7 and 8 reworked as the single allowed adjustment, approved at stop 4. The section "The single adjustment" overrides anything earlier that differs.
 
 ## Goal
 
@@ -208,3 +208,108 @@ that do not, as do cases 5 and 6, but they no longer hold for every key document
 
 The answer key is frozen from the commit that adds this section. Errors found later are
 reported separately and not corrected.
+
+## The single adjustment
+
+The first full run solved 10 of 10 cases, and SQL only solved 4 of cases 1 to 8. The cases were too
+easy: one document told the whole cause, and in cases 2, 4, 5 and 7 the figures gave it away. This
+section records the only adjustment allowed.
+
+Cases 1, 2, 4, 5, 7 and 8 were reworked. Cases 3, 6, 9 and 10, all questions, the cause codes,
+prompts, tools, limits and the 4 to 8 range did not change. The answer key above, frozen at commit
+`01912e1`, applies to the first run only. No model was run on the new cases while building them.
+
+### What changed
+
+- No single document tells the whole cause. Each case needs two, joined by a concrete value that
+  appears in those two documents and nowhere else.
+- One of the two uses neither the product code nor any word of the question.
+- Cases 2, 4, 5 and 7 have a rival explanation that matches the product, zone and dates, and that
+  the figures support as well. Cases 1 and 8 have a rival in the figures only.
+- There are still 60 documents. DOC-016, DOC-023, DOC-050, DOC-056 and DOC-059 were noise and now
+  belong to cases. The inflation article (DOC-054) was replaced.
+- DOC-014 no longer says why the north ran out, so it stays convincing for case 10 without
+  explaining case 1.
+
+| Case | Key documents | Link | Rival | Ruled out by |
+| --- | --- | --- | --- | --- |
+| 1 | DOC-048, DOC-037 | account 4471 | `stock_planning_error` | DOC-012 |
+| 2 | DOC-005, DOC-033 | file PL-31 | `planned_price_increase` | DOC-016 |
+| 4 | DOC-009, DOC-045 | mark LT-2507-3 | `shipping_damage` | DOC-045 |
+| 5 | DOC-052, DOC-031 | rate card RC-7 | `shipping_damage` | DOC-060 |
+| 7 | DOC-024, DOC-056 | reference MH-118 | `planned_price_increase` | DOC-056 |
+| 8 | DOC-059, DOC-035 | model VX-55 | `stock_planning_error` | DOC-058 |
+
+The expected path for each case, of 6 to 9 tool calls, is in `answers/walkthroughs.json`. A test
+replays it with the real tools and no model.
+
+### Data changes
+
+- Case 2: the B-110 goes 56.00, 54.00, then 61.50 in the south only, then 54.50 everywhere. No
+  price repeats an earlier one.
+- Case 5: the surcharge is a winter supplement, December to February, that differs by zone. Shops
+  also send back unopened holiday stock in those months, so returns rise with shipping.
+- Case 7: the exceptional order goes through eight dealers at their usual price, and the D-050
+  price rises on 2025-07-01 instead of 2025-08-01. Those dealers buy a little less in July.
+- Sales, stock and prices of every other product are identical to the first run. Shipping totals
+  change in all zones, since they belong to case 5. From March 2026 they are back to the base rate.
+
+This replaces constraints 8 and 10. In case 2, the old sheet is replaced at the end of November by
+a new list for all zones. In case 7, buying ahead is now a credible rival that DOC-056 rules out.
+
+### Key documents
+
+For the reworked cases, the key documents are the two that are needed together. The grading rule is
+the same: correct code and at least one key document, with at most 3 citations.
+
+One sentence of the prompt changed, in both the agent and the single-search control. It asked for
+a document that "by itself supports the cause", which no longer fits. It now says: "You must cite up
+to 3 documents that, together with the data, support the cause." It does not say how many are
+needed.
+
+### Changes made at stop 4
+
+- Case 7: the smaller July orders of the eight dealers now have a reason tied to the hotel order.
+  DOC-056 mentions that the dealers take the old units and sell them on cheaply in the weeks after.
+- Case 5: DOC-060 explains the rise in returns as unopened holiday stock, not breakages. A test
+  checks that the surcharge explains at least 80 percent of the December margin drop. It explains 95
+  to 101 percent of it, or 81 to 84 percent if returned goods are deducted from the margin.
+- DOC-012 no longer says that Dan is chasing the delivery, which pointed to the supplier.
+- DOC-058 no longer mentions the supplier, the refused order, the last delivery or the wholesalers,
+  which together pointed to the end of the product.
+
+### Second review of the answer key
+
+The test from part D was applied again to all 60 documents for the six cases: with this document
+and SQL alone, is every element of the code's definition established?
+
+| Case | Checked and left out | What it does not establish |
+| --- | --- | --- |
+| 1 | DOC-012, DOC-014, DOC-006 | Why deliveries stopped |
+| 2 | DOC-016, DOC-054 | Where the 61.50 came from, or that it was an expired price |
+| 4 | DOC-050 | Any fault from the factory |
+| 5 | DOC-060, DOC-023 | Any change in the carrier's terms |
+| 7 | DOC-011, DOC-043 | That the June units were one order |
+| 8 | DOC-058 | That production ended |
+
+No document had to be added to the key. A limit remains: the documents that rule out a rival leave
+fewer codes, so a model can reach the right code by elimination. It must still cite a key document.
+
+### Runs and decision
+
+| System | Runs per case | Seeds |
+| --- | --- | --- |
+| Agent | 3 | 1, 2, 3 |
+| Single search | 3 | 1, 2, 3 |
+| SQL only | 1 | 1 |
+
+The result of a system is its average number of cases solved per run. Each run is also reported.
+
+Go on to stage 2 only if all of these hold:
+
+1. The agent averages between 4 and 8 cases by the full rule.
+2. The agent's average beats single search by the full rule, and beats SQL only by the code alone,
+   both over the 10 cases. A tie does not count as beating it.
+3. SQL only solves at most 3 of cases 1 to 8 by the code alone.
+
+In any other case, stop. No further adjustment is allowed.

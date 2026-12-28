@@ -90,5 +90,13 @@ def test_prompts_do_not_leak_the_cases(tools, cases):
         assert not [name for name in ("Brightwell", "Hartnell", "A-200") if name in prompt]
 
 
+def test_agent_and_single_search_share_the_citation_rule(tools):
+    rule = "cite up to 3 documents that, together with the data, support the cause."
+    for system in (run_agent, run_single_search):
+        prompt = system("q", tools, scripted(FINAL))["messages"][0]["content"]
+        assert rule in prompt
+        assert "by itself" not in prompt
+
+
 def test_runs_can_be_saved_as_json(tools):
     json.dumps(run_agent("q", tools, scripted(request(), FINAL)))

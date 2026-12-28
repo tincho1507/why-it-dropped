@@ -1,0 +1,249 @@
+{
+  "1": [
+    {
+      "tool": "run_sql",
+      "input": "SELECT substr(sale_date,1,7) m, SUM(units) FROM sales WHERE product_id='A-200' AND zone='north' AND sale_date>='2025-12-01' GROUP BY 1",
+      "learns": "March is less than half of a normal month."
+    },
+    {
+      "tool": "run_sql",
+      "input": "SELECT snapshot_date, units_on_hand FROM stock WHERE product_id='A-200' AND zone='north' AND snapshot_date BETWEEN '2026-02-15' AND '2026-04-10'",
+      "learns": "The warehouse is empty from March 13 to 27."
+    },
+    {
+      "tool": "run_sql",
+      "input": "SELECT s.name FROM product_suppliers JOIN suppliers s USING (supplier_id) WHERE product_id='A-200' AND zone='north'",
+      "learns": "Brightwell supplies the north."
+    },
+    {
+      "tool": "search_docs",
+      "input": "A-200 north order",
+      "learns": "DOC-012 appears."
+    },
+    {
+      "tool": "read_doc",
+      "input": "DOC-012",
+      "learns": "The order was placed as usual, so planning was not at fault."
+    },
+    {
+      "tool": "search_docs",
+      "input": "Brightwell agreement",
+      "learns": "DOC-048 appears."
+    },
+    {
+      "tool": "read_doc",
+      "input": "DOC-048",
+      "learns": "Calder is account 4471, billed by Harland Receivables, and an overdue invoice allows a suspension."
+    },
+    {
+      "tool": "search_docs",
+      "input": "account 4471 Harland Receivables",
+      "learns": "DOC-037 appears."
+    },
+    {
+      "tool": "read_doc",
+      "input": "DOC-037",
+      "learns": "Account 4471 was paused on March 2 over an unpaid invoice."
+    }
+  ],
+  "2": [
+    {
+      "tool": "run_sql",
+      "input": "SELECT substr(sale_date,1,7) m, SUM(units), AVG(unit_price) FROM sales WHERE product_id='B-110' AND zone='south' AND sale_date>='2025-08-01' AND sale_date<'2026-01-01' GROUP BY 1",
+      "learns": "November halves while the price jumps."
+    },
+    {
+      "tool": "run_sql",
+      "input": "SELECT * FROM prices WHERE product_id='B-110' ORDER BY zone, valid_from",
+      "learns": "Only the south goes to 61.50, on November 3."
+    },
+    {
+      "tool": "search_docs",
+      "input": "B-110 south price",
+      "learns": "DOC-054 and DOC-016 appear."
+    },
+    {
+      "tool": "read_doc",
+      "input": "DOC-054",
+      "learns": "An increase to about 61 was proposed for that date."
+    },
+    {
+      "tool": "read_doc",
+      "input": "DOC-016",
+      "learns": "The proposal was rejected."
+    },
+    {
+      "tool": "search_docs",
+      "input": "price sheets loaded",
+      "learns": "DOC-005 appears."
+    },
+    {
+      "tool": "read_doc",
+      "input": "DOC-005",
+      "learns": "Sheet S was loaded by hand from file PL-31."
+    },
+    {
+      "tool": "search_docs",
+      "input": "PL-31",
+      "learns": "DOC-033 appears."
+    },
+    {
+      "tool": "read_doc",
+      "input": "DOC-033",
+      "learns": "PL-31 closed at the end of 2024."
+    }
+  ],
+  "4": [
+    {
+      "tool": "run_sql",
+      "input": "SELECT substr(return_date,1,7) m, zone, SUM(units) FROM returns WHERE product_id='C-310' AND return_date BETWEEN '2025-06-01' AND '2025-10-31' GROUP BY 1,2",
+      "learns": "Only the west rises, in August."
+    },
+    {
+      "tool": "search_docs",
+      "input": "C-310 west",
+      "learns": "DOC-009 and DOC-050 appear."
+    },
+    {
+      "tool": "read_doc",
+      "input": "DOC-050",
+      "learns": "The pallets leaned on the July 24 truck."
+    },
+    {
+      "tool": "read_doc",
+      "input": "DOC-009",
+      "learns": "The split valves carry mark LT-2507-3; the warehouse cannot tell why they split."
+    },
+    {
+      "tool": "search_docs",
+      "input": "LT-2507-3",
+      "learns": "DOC-045 appears."
+    },
+    {
+      "tool": "read_doc",
+      "input": "DOC-045",
+      "learns": "The silicone was badly cured, with no trace of impact."
+    }
+  ],
+  "5": [
+    {
+      "tool": "run_sql",
+      "input": "SELECT substr(sale_date,1,7) m, SUM(units*unit_price), SUM(units*unit_cost) FROM sales JOIN products USING (product_id) WHERE sale_date BETWEEN '2025-10-01' AND '2026-03-31' GROUP BY 1",
+      "learns": "Revenue and product cost hold."
+    },
+    {
+      "tool": "run_sql",
+      "input": "SELECT month, zone, total_cost FROM shipping_costs WHERE month BETWEEN '2025-10' AND '2026-03'",
+      "learns": "Shipping rises from December to February."
+    },
+    {
+      "tool": "run_sql",
+      "input": "SELECT substr(return_date,1,7) m, SUM(units) FROM returns WHERE return_date BETWEEN '2025-10-01' AND '2026-03-31' GROUP BY 1",
+      "learns": "Returns rise in the same months."
+    },
+    {
+      "tool": "search_docs",
+      "input": "broken replacements shipping December",
+      "learns": "DOC-023 and DOC-060 appear."
+    },
+    {
+      "tool": "read_doc",
+      "input": "DOC-060",
+      "learns": "Breakages were normal and the carrier paid for repeats."
+    },
+    {
+      "tool": "search_docs",
+      "input": "Overland carriage agreement shipping",
+      "learns": "DOC-052 appears."
+    },
+    {
+      "tool": "read_doc",
+      "input": "DOC-052",
+      "learns": "Rate card RC-7 applies from December 1."
+    },
+    {
+      "tool": "search_docs",
+      "input": "rate card RC-7",
+      "learns": "DOC-031 appears."
+    },
+    {
+      "tool": "read_doc",
+      "input": "DOC-031",
+      "learns": "RC-7 adds a winter supplement."
+    }
+  ],
+  "7": [
+    {
+      "tool": "run_sql",
+      "input": "SELECT substr(sale_date,1,7) m, SUM(units) FROM sales WHERE product_id='D-050' AND sale_date<'2025-10-01' GROUP BY 1",
+      "learns": "July is close to normal; June nearly doubled."
+    },
+    {
+      "tool": "run_sql",
+      "input": "SELECT sale_date, name, units, unit_price FROM sales JOIN customers USING (customer_id) WHERE product_id='D-050' AND sale_date BETWEEN '2025-06-01' AND '2025-06-30' ORDER BY units DESC LIMIT 12",
+      "learns": "Eight large deliveries stand out."
+    },
+    {
+      "tool": "search_docs",
+      "input": "D-050 June",
+      "learns": "DOC-011 and DOC-024 appear."
+    },
+    {
+      "tool": "read_doc",
+      "input": "DOC-011",
+      "learns": "A price increase starts on July 1."
+    },
+    {
+      "tool": "read_doc",
+      "input": "DOC-024",
+      "learns": "The eight deliveries share reference MH-118."
+    },
+    {
+      "tool": "search_docs",
+      "input": "MH-118",
+      "learns": "DOC-056 appears."
+    },
+    {
+      "tool": "read_doc",
+      "input": "DOC-056",
+      "learns": "It was one programme for a hotel group, with no second round."
+    }
+  ],
+  "8": [
+    {
+      "tool": "run_sql",
+      "input": "SELECT substr(sale_date,1,7) m, zone, SUM(units) FROM sales WHERE product_id='E-420' AND sale_date>='2026-02-01' GROUP BY 1,2",
+      "learns": "Every zone falls to almost nothing."
+    },
+    {
+      "tool": "run_sql",
+      "input": "SELECT snapshot_date, zone, units_on_hand FROM stock WHERE product_id='E-420' AND snapshot_date BETWEEN '2026-04-01' AND '2026-05-15'",
+      "learns": "Stock runs out everywhere."
+    },
+    {
+      "tool": "search_docs",
+      "input": "E-420",
+      "learns": "DOC-058 and DOC-059 appear."
+    },
+    {
+      "tool": "read_doc",
+      "input": "DOC-058",
+      "learns": "Calder ordered in full, so planning was not at fault."
+    },
+    {
+      "tool": "read_doc",
+      "input": "DOC-059",
+      "learns": "The E-420 is Valdera model VX-55."
+    },
+    {
+      "tool": "search_docs",
+      "input": "Valdera Industrial VX-55",
+      "learns": "DOC-035 appears."
+    },
+    {
+      "tool": "read_doc",
+      "input": "DOC-035",
+      "learns": "The VX-55 line is closed for good."
+    }
+  ]
+}

@@ -43,8 +43,8 @@ Some documents may be irrelevant. Limit: {MAX_SECONDS // 60} minutes."""
 FULL_RULES = """\
 How your answer is graded:
 - The cause code must be correct.
-- You must cite at least one document that by itself supports the cause. A document that only \
-gives context does not count.
+- You must cite up to 3 documents that, together with the data, support the cause. A document that \
+only gives context does not count.
 - You may cite at most 3 documents. More than 3 counts as not solved.
 - If the evidence does not establish a specific cause, the correct code is insufficient_evidence, \
 and no citation is needed.

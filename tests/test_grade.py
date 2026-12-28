@@ -24,8 +24,9 @@ HOLD = "supplier_delivery_hold"
     [
         (answer(HOLD, "DOC-037"), True, True, "solved"),
         (answer(HOLD, "DOC-048", "DOC-021", "DOC-012"), True, True, "solved"),
+        (answer(HOLD, "DOC-048", "DOC-037"), True, True, "solved"),
         (answer(HOLD, "DOC-021"), True, False, "no_key_document"),
-        (answer(HOLD, "DOC-048"), True, False, "no_key_document"),
+        (answer(HOLD, "DOC-012", "DOC-014"), True, False, "no_key_document"),
         (answer(HOLD), True, False, "no_key_document"),
         (answer(HOLD, "DOC-037", "DOC-012", "DOC-048", "DOC-021"), True, False,
          "too_many_citations"),

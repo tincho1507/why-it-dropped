@@ -73,6 +73,19 @@ CUSTOMERS = {
     ],
 }  # fmt: skip
 
+# One order for a single buyer, billed through eight dealers: (dealer, day in June 2025, units).
+GROUP_ORDER = [
+    ("Pinehurst Home Center", 9, 150), ("Lakeshore Living", 12, 120),
+    ("Magnolia Home", 10, 160), ("Tidewater Home", 17, 140),
+    ("Whitlock Appliances", 11, 150), ("Milburn Kitchens", 18, 120),
+    ("Cascade Home", 16, 140), ("Sierra Household", 24, 120),
+]  # fmt: skip
+
+# Winter supplement on the base shipping charge, December 2025 to February 2026.
+BASE_CHARGE = 5.0
+SUPPLEMENT = {"north": 0.45, "south": 0.25, "east": 0.45, "west": 0.65}
+WINTER = ("2025-12", "2026-01", "2026-02")
+
 SCHEMA = """
 CREATE TABLE products (product_id TEXT PRIMARY KEY, name TEXT, category TEXT, unit_cost REAL);
 CREATE TABLE suppliers (supplier_id INTEGER PRIMARY KEY, name TEXT, country TEXT);
@@ -94,15 +107,15 @@ def build_prices() -> list[tuple[str, str, date, float]]:
     for product, (_, _, _, price, _) in PRODUCTS.items():
         for zone in ZONES:
             if product == "B-110":
-                rows.append((product, zone, START, 62.0))
+                rows.append((product, zone, START, 56.0))
                 rows.append((product, zone, date(2025, 9, 8), price))
                 if zone == "south":
-                    rows.append((product, zone, date(2025, 11, 3), 62.0))
-                    rows.append((product, zone, date(2025, 12, 1), price))
+                    rows.append((product, zone, date(2025, 11, 3), 61.5))
+                rows.append((product, zone, date(2025, 12, 1), 54.5))
                 continue
             rows.append((product, zone, START, price))
             if product == "D-050":
-                rows.append((product, zone, date(2025, 8, 1), 25.5))
+                rows.append((product, zone, date(2025, 7, 1), 25.5))
             if product == "A-210":
                 rows.append((product, zone, date(2026, 2, 2), 27.5))
             if product == "F-030":
@@ -141,6 +154,7 @@ def build(path: Path = DB_PATH, seed: int = SEED) -> None:
             customers.append((cid, name, city, zone))
             by_zone[zone].append((cid, name, size))
     names = {c[0]: c[1] for c in customers}
+    zone_of = {c[0]: c[3] for c in customers}
     discount = {c[0]: rng.choice([0, 0, 0.02, 0.03, 0.05]) for c in customers}
 
     # Each customer carries most of the range; weights add up to one per product and zone.
@@ -207,14 +221,14 @@ def build(path: Path = DB_PATH, seed: int = SEED) -> None:
             snapshots += [(day, p, z, n) for (p, z), n in stock.items()]
         day += timedelta(days=1)
 
-    # A single purchase shipped straight from the supplier, so it does not pass through stock.
-    schools = next(c for c, name in names.items() if name == "Marlow County Schools")
-    for day, units in (
-        (date(2025, 6, 11), 400),
-        (date(2025, 6, 18), 400),
-        (date(2025, 6, 25), 300),
-    ):
-        sales.append((day, schools, "D-050", "south", units, 21.5))
+    # Rows that hold a place in the random stream of returns. They keep the noise of every other
+    # product and month fixed, and are replaced by the group order further down.
+    holder = next(c for c, name in names.items() if name == "Marlow County Schools")
+    placeholder = {
+        (date(2025, 6, day), holder, "D-050", "south", units, 0.0)
+        for day, units in ((11, 400), (18, 400), (25, 300))
+    }
+    sales += sorted(placeholder)
 
     # A small account got a better price in December 2025.
     juniper = next(c for c, name in names.items() if name == "Juniper Lane")
@@ -224,20 +238,51 @@ def build(path: Path = DB_PATH, seed: int = SEED) -> None:
     ]  # fmt: skip
     sales.sort(key=lambda s: (s[0], s[1], s[2]))
 
+    ids = {name: c for c, name in names.items()}
+    group = [
+        (date(2025, 6, day), ids[name], "D-050", zone_of[ids[name]], units,
+         round(list_price("D-050", zone_of[ids[name]], date(2025, 6, day))
+               * (1 - discount[ids[name]]), 2))
+        for name, day, units in GROUP_ORDER
+    ]  # fmt: skip
+    dealers = {ids[name] for name, _, _ in GROUP_ORDER}
+
+    def final(sale: tuple) -> tuple:
+        """Dealers in the group order buy a little less for their own shelves the month after."""
+        day, customer, product, zone, units, price = sale
+        if customer in dealers and product == "D-050" and (day.year, day.month) == (2025, 7):
+            units = max(1, round(units * 0.8))
+        return day, customer, product, zone, units, price
+
+    stream = sales
+    sales = sorted([final(s) for s in stream if s not in placeholder] + group)
+
     shipped = defaultdict(int)
     for d, _, _, zone, units, _ in sales:
         shipped[d.strftime("%Y-%m"), zone] += units
     shipping = [
-        (m, z, round(n * (5.0 if m < "2025-12" else 7.25) * rng.gauss(1, 0.02), 2))
+        (m, z, round(
+            n * BASE_CHARGE * (1 + (SUPPLEMENT[z] if m in WINTER else 0)) * rng.gauss(1, 0.02), 2
+        ))
         for (m, z), n in sorted(shipped.items())
-    ]
+    ]  # fmt: skip
 
     returns = []
-    for d, customer, product, zone, units, _ in sales:
+    for sale in stream:
+        d, customer, product, zone, units, _ = sale
         back = d + timedelta(days=rng.randint(4, 20))
         bad = (product, zone) == ("C-310", "west") and date(2025, 7, 25) <= d < date(2025, 8, 22)
         count = sum(rng.random() < (0.17 if bad else 0.025) for _ in range(units))
-        if count and back <= END:
+        if count and back <= END and sale not in placeholder:
+            returns.append((back, customer, product, zone, count))
+
+    # Unopened holiday stock that shops send back over the winter, from its own random stream.
+    winter_rng = random.Random(seed + 1)
+    for d, customer, product, zone, units, _ in sales:
+        back = d + timedelta(days=winter_rng.randint(4, 20))
+        last = date(2026, 2, 28) if zone in ("south", "west") else date(2025, 12, 31)
+        count = sum(winter_rng.random() < 0.06 * SUPPLEMENT[zone] for _ in range(units))
+        if count and date(2025, 12, 1) <= back <= last:
             returns.append((back, customer, product, zone, count))
     returns.sort(key=lambda r: (r[0], r[1], r[2]))
 
