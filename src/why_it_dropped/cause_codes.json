@@ -1,0 +1,16 @@
+{
+  "supplier_delivery_hold": "A supplier stopped or withheld deliveries of a product it still makes, because of a dispute or an unmet obligation.",
+  "product_discontinued": "The manufacturer permanently stopped making the product.",
+  "stock_planning_error": "Calder ordered too little or too late, and ran out of stock or paid for rush shipping.",
+  "outdated_price_list": "Prices that were no longer in force were loaded or charged by mistake.",
+  "planned_price_increase": "Calder deliberately raised a price, and customers bought less or bought ahead of the change.",
+  "payment_terms_change": "Calder changed its payment or credit conditions, and a customer reduced or stopped its purchases.",
+  "competitor_offer": "A competitor's promotion, lower price or new product drew customers away.",
+  "defective_batch": "A production batch left the factory with a faulty part or a manufacturing defect.",
+  "shipping_damage": "Goods were damaged by poor packaging or by handling in transit.",
+  "carrier_contract_surcharge": "New or renewed terms with a carrier raised the cost of shipping.",
+  "route_closure": "A closed road, port or route kept goods from reaching customers.",
+  "warehouse_staffing": "Staff shortages or changes at a warehouse slowed or blocked orders.",
+  "one_off_prior_order": "The comparison period was inflated by a single exceptional order that was not going to repeat.",
+  "insufficient_evidence": "The available data and documents do not establish any specific cause."
+}

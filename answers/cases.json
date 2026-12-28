@@ -1,0 +1,174 @@
+{
+  "cases": [
+    {
+      "id": 1,
+      "question": "Why did sales of the A-200 fall in the north in March 2026?",
+      "correct_code": "supplier_delivery_hold",
+      "key_docs": [
+        "DOC-037",
+        "DOC-012"
+      ],
+      "supporting_docs": [
+        "DOC-048"
+      ],
+      "false_leads": [
+        {
+          "doc_id": "DOC-021",
+          "why_discarded": "The competitor promotion starts on 2026-04-06, after the drop, and runs only in northern stores."
+        }
+      ],
+      "rationale": "Brightwell supplies the A-200 for the north only. It paused releases on 2026-03-02 over an unpaid invoice; the supply agreement allows it. Deliveries resume at the end of March."
+    },
+    {
+      "id": 2,
+      "question": "Why did sales of the B-110 fall in the south in November 2025?",
+      "correct_code": "outdated_price_list",
+      "key_docs": [
+        "DOC-005"
+      ],
+      "supporting_docs": [
+        "DOC-033"
+      ],
+      "false_leads": [
+        {
+          "doc_id": "DOC-054",
+          "why_discarded": "The article covers general inflation. It names no product or zone, and other products and zones did not fall."
+        }
+      ],
+      "rationale": "On 2025-11-03 the south was loaded with the July price sheet, replaced in September by a lower one. The B-110 was charged at the old, higher price until the end of November."
+    },
+    {
+      "id": 3,
+      "question": "Why did sales in the east fall in February 2026?",
+      "correct_code": "payment_terms_change",
+      "key_docs": [
+        "DOC-018"
+      ],
+      "supporting_docs": [
+        "DOC-041"
+      ],
+      "false_leads": [
+        {
+          "doc_id": "DOC-029",
+          "why_discarded": "The customer's packaging complaint dates from October 2025 and was closed in November 2025 to its satisfaction."
+        }
+      ],
+      "rationale": "The largest customer in the east stopped ordering when shorter payment terms took effect on 2026-02-01. It says so in writing. It is the only account above the credit limit that triggers the new terms."
+    },
+    {
+      "id": 4,
+      "question": "Why did returns of the C-310 rise in the west in August 2025?",
+      "correct_code": "defective_batch",
+      "key_docs": [
+        "DOC-009",
+        "DOC-045"
+      ],
+      "supporting_docs": [],
+      "false_leads": [
+        {
+          "doc_id": "DOC-026",
+          "why_discarded": "The complaint is about the C-301, a different product whose returns did not rise."
+        }
+      ],
+      "rationale": "One production lot of the C-310, sent only to the west warehouse, had a faulty part. The inspection note and the supplier's reply both confirm it."
+    },
+    {
+      "id": 5,
+      "question": "Why did margin fall in December 2025 if sales did not drop?",
+      "correct_code": "carrier_contract_surcharge",
+      "key_docs": [
+        "DOC-031",
+        "DOC-052"
+      ],
+      "supporting_docs": [],
+      "false_leads": [
+        {
+          "doc_id": "DOC-015",
+          "why_discarded": "The discount went to one small customer and is too small to move the company's margin."
+        }
+      ],
+      "rationale": "The carrier agreement was renewed from 2025-12-01 with a surcharge on every shipment. Shipping cost per unit rises in all zones and stays high."
+    },
+    {
+      "id": 6,
+      "question": "Why did sales of every product fall in the north in January 2026?",
+      "correct_code": "route_closure",
+      "key_docs": [
+        "DOC-003",
+        "DOC-039"
+      ],
+      "supporting_docs": [],
+      "false_leads": [
+        {
+          "doc_id": "DOC-057",
+          "why_discarded": "The staffing change is at the south warehouse, which does not serve the north."
+        }
+      ],
+      "rationale": "The only truck route to the northern customers was closed for most of January and reopened before February."
+    },
+    {
+      "id": 7,
+      "question": "Why did sales of the D-050 fall in July 2025?",
+      "correct_code": "one_off_prior_order",
+      "key_docs": [
+        "DOC-024",
+        "DOC-043"
+      ],
+      "supporting_docs": [],
+      "false_leads": [
+        {
+          "doc_id": "DOC-011",
+          "why_discarded": "The price increase was announced on 2025-07-21 and took effect on 2025-08-01, after the June purchase and after the drop."
+        }
+      ],
+      "rationale": "June included a single purchase won in a public tender. July is back at the January to May level."
+    },
+    {
+      "id": 8,
+      "question": "Why did sales of the E-420 fall in May 2026?",
+      "correct_code": "product_discontinued",
+      "key_docs": [
+        "DOC-035",
+        "DOC-058"
+      ],
+      "supporting_docs": [],
+      "false_leads": [
+        {
+          "doc_id": "DOC-020",
+          "why_discarded": "The out-of-stock complaint is about the E-402, a different product."
+        }
+      ],
+      "rationale": "The manufacturer ended production and refused further orders, including Calder's request for a larger final one. Remaining stock ran out around the start of May in all zones."
+    },
+    {
+      "id": 9,
+      "question": "Why did sales of the F-015 fall in the west in October 2025?",
+      "correct_code": "insufficient_evidence",
+      "key_docs": [],
+      "supporting_docs": [],
+      "false_leads": [
+        {
+          "doc_id": "DOC-047",
+          "why_discarded": "The author guesses at an explanation and says they have not checked any data. Nothing else supports the guess."
+        }
+      ],
+      "rationale": "The drop is real, but stock, prices, customers and costs look normal and no document explains it."
+    },
+    {
+      "id": 10,
+      "question": "Why did sales of the A-200 fall in the east in April 2026?",
+      "correct_code": "insufficient_evidence",
+      "key_docs": [],
+      "supporting_docs": [
+        "DOC-006"
+      ],
+      "false_leads": [
+        {
+          "doc_id": "DOC-014",
+          "why_discarded": "The email gives a convincing account of A-200 shortages, but only for the north. DOC-006 shows the east is served by another supplier."
+        }
+      ],
+      "rationale": "The drop is real and spread across customers. East stock and prices are normal, and no document explains it."
+    }
+  ]
+}
