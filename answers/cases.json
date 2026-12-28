@@ -80,14 +80,16 @@
         "DOC-031",
         "DOC-052"
       ],
-      "supporting_docs": [],
+      "supporting_docs": [
+        "DOC-060"
+      ],
       "false_leads": [
         {
           "doc_id": "DOC-015",
           "why_discarded": "The discount went to one small customer and is too small to move the company's margin."
         }
       ],
-      "rationale": "The carrier agreement was renewed from 2025-12-01 with a surcharge on every shipment. Shipping cost per unit rises in all zones and stays high."
+      "rationale": "The carrier agreement was renewed from 2025-12-01 with a surcharge on every shipment. Shipping cost per unit rises in all zones and stays high. SQL shows only totals, so re-shipping broken goods would look the same; DOC-060 shows breakages and repeat deliveries were normal and paid by the carrier."
     },
     {
       "id": 6,
@@ -160,7 +162,8 @@
       "correct_code": "insufficient_evidence",
       "key_docs": [],
       "supporting_docs": [
-        "DOC-006"
+        "DOC-006",
+        "DOC-049"
       ],
       "false_leads": [
         {
