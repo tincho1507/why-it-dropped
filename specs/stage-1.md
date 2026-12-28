@@ -1,6 +1,6 @@
 # Stage 1: ten cases, sixty documents, one simple agent
 
-Status: draft, pending review at stop 1. Items marked **[decision]** need approval.
+Status: approved at stop 1, with the changes recorded under "Resolved ambiguities".
 
 ## Goal
 
@@ -41,12 +41,16 @@ Products: A-200, A-210, B-110, B-125, C-301, C-310, D-050, D-075, E-402, E-420, 
 These remove alternative causes found while writing the cases. Part B tests must cover them.
 
 1. Brightwell supplies the A-200 only for the north, and nothing else. Another supplier
-   covers the other zones. Otherwise case 1 would spread to other products and zones.
+   covers the other zones. The delivery hold must not leave unexplained drops in any other
+   product or zone. If the supplier ever delivers something else, the data or documents must
+   make clear why it is unaffected.
 2. The April 2026 competitor promotion is limited to the north. Otherwise it explains case 10.
 3. The customer lost in case 3 never bought the A-200. Otherwise its exit explains case 10.
 4. The new payment terms apply only above a credit limit that a single account exceeds.
    Otherwise they could explain later drops elsewhere.
 5. The drops in cases 9 and 10 are spread across customers, with normal stock and prices.
+   In particular, A-200 stock in the east is normal in April 2026, and no document suggests
+   any other cause for that zone.
 6. The northern route reopens before February 2026, so case 6 cannot explain case 1.
 7. Other zones do not drop in January 2026, which rules out a post-holiday slump in case 6.
 8. The old price sheet in case 2 is corrected by the end of November 2025, so it does not
@@ -56,7 +60,9 @@ These remove alternative causes found while writing the cases. Part B tests must
 10. The June 2025 tender in case 7 comes before any mention of the August price increase, so
     buying ahead is impossible.
 11. In case 8 the manufacturer refuses a larger final order, which rules out a planning error.
-12. No noise document offers an explanation for cases 9 or 10.
+12. SQL shows only the total shipping cost, with no rate or surcharge. From the numbers alone,
+    `shipping_damage` through re-shipments must also be credible in case 5. Documents rule it out.
+13. No noise document offers an explanation for cases 9 or 10.
 
 ## Agent
 
@@ -97,9 +103,19 @@ Graded by code, with no model as judge.
 
 Both use the same model and the same code list.
 
-1. SQL only, no documents. If it solves more than 3, the numbers give the cause away.
+1. SQL only, no documents. Graded on the cause code alone. If it solves more than 3 of cases
+   1 to 8, the numbers give the cause away. Cases 9 and 10 are reported separately.
 2. One search with the question as written, then one answer. If it matches or beats the
    agent, investigating in several steps adds nothing.
+
+### How the comparisons are made
+
+| Comparison | Rule | Cases |
+| --- | --- | --- |
+| Agent in the 4 to 8 range | Full rule: code and key document | 1 to 10 |
+| Agent against single search | Full rule for both | 1 to 10 |
+| Agent against SQL only | Code alone for both | 1 to 10 |
+| SQL only above 3 | Code alone | 1 to 8 |
 
 ## Decision
 
@@ -110,23 +126,20 @@ Both use the same model and the same code list.
 | Still outside after the adjustment | Stop, publish nothing |
 | Does not beat a control | Stop and review the cases |
 
+The control row takes priority over the others, and a tie counts as not beating the control.
+SQL only above 3 also leads to reviewing the cases. If that review changes the cases, the
+change counts as the single adjustment allowed.
+
 Ten cases with one run each give a coarse signal, not a publishable percentage.
 
-## Ambiguities and proposed resolutions
+## Resolved ambiguities
 
-1. **[decision] The SQL-only control cannot cite documents.** Under the normal rule it could
-   never solve cases 1 to 8, so its threshold of 3 would mean nothing. Proposal: grade it on
-   the cause code alone. This makes it harder for the agent to win, not easier.
-2. **[decision] What the single-search control reads.** The spec does not say whether it gets
-   excerpts or full documents. Proposal: the full text of the 5 results, no SQL. Excerpts
-   only would make it artificially weak.
-3. **[decision] Overlapping decision rows.** An agent with 3 solved that also loses to a
-   control matches two rows. Proposal: the control row takes priority. A tie counts as not
-   beating the control. SQL-only above 3 also leads to reviewing the cases.
-4. **[decision] Meaning of "limit reached" for tool calls.** Proposal: the agent may run 15
-   calls and then answer. Requesting a 16th ends the case as not solved.
-5. **[decision] Citations in cases 9 and 10.** The spec asks only for the code. Proposal:
-   apply it literally and ignore citations there.
+1. **SQL-only control cannot cite documents.** It is graded on the code alone, as set out above.
+2. **Single-search control.** It reads the full text of the 5 results and has no SQL.
+3. **Overlapping decision rows.** The control row takes priority, as set out above.
+4. **Tool call limit.** The agent may run 15 calls and then answer. Requesting a 16th ends the
+   case as not solved.
+5. **Citations in cases 9 and 10.** They are ignored; only the code counts.
 6. **Context limit.** Ollama may drop old messages silently when the context fills up. The
    run will check token counts and record a context stop instead of continuing truncated.
 7. **Limits for the controls.** The SQL-only control gets the agent's limits. The
