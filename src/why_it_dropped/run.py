@@ -1,0 +1,63 @@
+"""Run a system on some cases and append each run to a JSONL file."""
+
+import argparse
+import json
+from datetime import datetime
+from pathlib import Path
+
+from why_it_dropped import ollama
+from why_it_dropped.agent import SYSTEMS
+from why_it_dropped.documents import load_documents
+from why_it_dropped.grade import grade
+from why_it_dropped.simulate import DB_PATH
+from why_it_dropped.tools import Tools
+
+ROOT = Path(__file__).resolve().parents[2]
+MAX_ATTEMPTS = 2  # A case is repeated only when Ollama itself fails.
+
+
+def main() -> None:
+    """Parse the arguments, run the cases one by one and print a line for each."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--system", choices=SYSTEMS, required=True)
+    parser.add_argument("--cases", type=int, nargs="*", help="case ids (default: all)")
+    args = parser.parse_args()
+
+    cases = json.loads((ROOT / "answers" / "cases.json").read_text())["cases"]
+    started = datetime.now().strftime("%Y%m%d-%H%M%S")
+    output = ROOT / "runs" / f"{started}-{args.system}.jsonl"
+    output.parent.mkdir(exist_ok=True)
+    tools = Tools(DB_PATH, load_documents())
+    ollama.load_model()
+
+    for case in cases:
+        if args.cases and case["id"] not in args.cases:
+            continue
+        for attempt in range(1, MAX_ATTEMPTS + 1):
+            run = SYSTEMS[args.system](case["question"], tools)
+            verdict = grade(case, run)
+            record = {
+                "case_id": case["id"],
+                "system": args.system,
+                "attempt": attempt,
+                "model": ollama.MODEL,
+                "num_ctx": ollama.NUM_CTX,
+                "seed": ollama.SEED,
+                "question": case["question"],
+                "grade": verdict,
+                **run,
+            }
+            with output.open("a", encoding="utf-8") as file:
+                file.write(json.dumps(record, ensure_ascii=False) + "\n")
+            print(
+                f"case {case['id']:>2} {verdict['reason']:<20} {run['seconds']:>6}s"
+                f" {len(run['tool_calls']):>2} calls {run['output_tokens']:>6} output tokens",
+                flush=True,
+            )
+            if run["stop_reason"] != "ollama_error":
+                break
+    print(output.relative_to(ROOT))
+
+
+if __name__ == "__main__":
+    main()
