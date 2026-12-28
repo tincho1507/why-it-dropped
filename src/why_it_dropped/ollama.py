@@ -7,6 +7,7 @@ import urllib.error
 import urllib.request
 
 URL = "http://localhost:11434/api/chat"
+SHOW_URL = "http://localhost:11434/api/show"
 MODEL = "qwen4:35b-a3b-q4_K_M"
 NUM_CTX = 32768
 SEED = 1
@@ -44,6 +45,18 @@ def load_model() -> None:
             response.read()
     except OSError as error:
         raise OllamaError(str(error)) from error
+
+
+def model_parameters() -> dict[str, str]:
+    """Return the sampling defaults stored with the model, which apply to every request."""
+    body = json.dumps({"model": MODEL}).encode()
+    request = urllib.request.Request(SHOW_URL, body, {"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            text = json.load(response).get("parameters", "")
+    except OSError as error:
+        raise OllamaError(str(error)) from error
+    return dict(line.split(maxsplit=1) for line in text.splitlines() if line.strip())
 
 
 def chat(messages: list[dict], tools: list[dict], deadline: float) -> tuple[dict, dict]:

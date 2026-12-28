@@ -29,6 +29,7 @@ def main() -> None:
     output.parent.mkdir(exist_ok=True)
     tools = Tools(DB_PATH, load_documents())
     ollama.load_model()
+    parameters = ollama.model_parameters()
 
     for case in cases:
         if args.cases and case["id"] not in args.cases:
@@ -43,6 +44,8 @@ def main() -> None:
                 "model": ollama.MODEL,
                 "num_ctx": ollama.NUM_CTX,
                 "seed": ollama.SEED,
+                "temperature": parameters.get("temperature"),
+                "model_parameters": parameters,
                 "question": case["question"],
                 "grade": verdict,
                 **run,
