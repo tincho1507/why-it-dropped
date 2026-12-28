@@ -1,6 +1,7 @@
 """The loop, checked with a scripted model."""
 
 import json
+import time
 
 import pytest
 
@@ -96,6 +97,22 @@ def test_agent_and_single_search_share_the_citation_rule(tools):
         prompt = system("q", tools, scripted(FINAL))["messages"][0]["content"]
         assert rule in prompt
         assert "by itself" not in prompt
+
+
+def test_seed_reaches_ollama(monkeypatch):
+    sent = []
+
+    def fake_open(request, timeout):
+        sent.append(json.loads(request.data))
+        raise OSError("not sent")
+
+    monkeypatch.setattr(ollama.urllib.request, "urlopen", fake_open)
+    for seed in (1, 2, 3):
+        with pytest.raises(ollama.OllamaError):
+            ollama.chat([], [], time.monotonic() + 5, seed=seed)
+    assert [body["options"] for body in sent] == [
+        {"num_ctx": 32768, "seed": seed} for seed in (1, 2, 3)
+    ]
 
 
 def test_runs_can_be_saved_as_json(tools):

@@ -25,12 +25,12 @@ class OllamaError(Exception):
     """Ollama failed or could not be reached."""
 
 
-def _post(payload: dict, timeout: float) -> http.client.HTTPResponse:
+def _post(payload: dict, timeout: float, seed: int = SEED) -> http.client.HTTPResponse:
     body = json.dumps(
         {
             "model": MODEL,
             "keep_alive": "30m",
-            "options": {"num_ctx": NUM_CTX, "seed": SEED},
+            "options": {"num_ctx": NUM_CTX, "seed": seed},
             **payload,
         }
     ).encode()
@@ -59,7 +59,9 @@ def model_parameters() -> dict[str, str]:
     return dict(line.split(maxsplit=1) for line in text.splitlines() if line.strip())
 
 
-def chat(messages: list[dict], tools: list[dict], deadline: float) -> tuple[dict, dict]:
+def chat(
+    messages: list[dict], tools: list[dict], deadline: float, seed: int = SEED
+) -> tuple[dict, dict]:
     """Send the conversation and return the reply and its token counts.
 
     Truncation and shifting are off: by default Ollama drops old messages without notice.
@@ -74,7 +76,7 @@ def chat(messages: list[dict], tools: list[dict], deadline: float) -> tuple[dict
     }
     reply: dict = {"role": "assistant", "content": "", "thinking": "", "tool_calls": []}
     try:
-        with _post(payload, max(deadline - time.monotonic(), 0.1)) as response:
+        with _post(payload, max(deadline - time.monotonic(), 0.1), seed) as response:
             for line in response:
                 chunk = json.loads(line)
                 if "error" in chunk:

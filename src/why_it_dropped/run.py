@@ -3,6 +3,7 @@
 import argparse
 import json
 from datetime import datetime
+from functools import partial
 from pathlib import Path
 
 from why_it_dropped import ollama
@@ -21,11 +22,12 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--system", choices=SYSTEMS, required=True)
     parser.add_argument("--cases", type=int, nargs="*", help="case ids (default: all)")
+    parser.add_argument("--seed", type=int, default=ollama.SEED)
     args = parser.parse_args()
 
     cases = json.loads((ROOT / "answers" / "cases.json").read_text())["cases"]
     started = datetime.now().strftime("%Y%m%d-%H%M%S")
-    output = ROOT / "runs" / f"{started}-{args.system}.jsonl"
+    output = ROOT / "runs" / f"{started}-{args.system}-seed{args.seed}.jsonl"
     output.parent.mkdir(exist_ok=True)
     tools = Tools(DB_PATH, load_documents())
     ollama.load_model()
@@ -35,7 +37,9 @@ def main() -> None:
         if args.cases and case["id"] not in args.cases:
             continue
         for attempt in range(1, MAX_ATTEMPTS + 1):
-            run = SYSTEMS[args.system](case["question"], tools)
+            run = SYSTEMS[args.system](
+                case["question"], tools, partial(ollama.chat, seed=args.seed)
+            )
             verdict = grade(case, run)
             record = {
                 "case_id": case["id"],
@@ -43,7 +47,7 @@ def main() -> None:
                 "attempt": attempt,
                 "model": ollama.MODEL,
                 "num_ctx": ollama.NUM_CTX,
-                "seed": ollama.SEED,
+                "seed": args.seed,
                 "temperature": parameters.get("temperature"),
                 "model_parameters": parameters,
                 "question": case["question"],
