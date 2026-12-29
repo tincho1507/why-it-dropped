@@ -95,6 +95,28 @@ Claude writes them, not the model under test. Nobody runs the questions, the age
 over the new documents while writing. Documents are corrected only when they break a rule above,
 never because search finds or misses them. Every correction made in the review is listed here.
 
+### Review of the 440 documents
+
+Every new document was checked against the ten cases and against every cause code, not only against
+the case it resembles. The 100 template reports repeat figures that SQL already shows. Seven
+documents were changed in this review:
+
+| Document | Case | What it could suggest | Change |
+| --- | --- | --- | --- |
+| DOC-298 | 10 | Customer service short of people in April 2026 | Absence removed |
+| DOC-369 | 10 | Slow picking of blenders in the east in April 2026 | Extra work removed |
+| DOC-400 | 10 | Missed deliveries at an eastern shop in April 2026 | Dead doorbell removed |
+| DOC-117 | 9, 10 | A new label on irons and blenders | Products no longer named |
+| DOC-367 | 9 | A change at the carrier starting in October 2025 | Starts in September |
+| DOC-188 | 7 | A rival kettle in the south | Sentence removed |
+| DOC-082 | 5 | A cost increase starting in December 2025 | Sentence removed |
+
+Three more were corrected right after the first batch: DOC-222 (it contradicted the price register
+and hinted at case 2), DOC-416 (a rival kettle, case 7) and DOC-080 (it declared itself irrelevant).
+In DOC-117 the starting date had also been moved away from spring 2026.
+
+No document was changed because of what a search returns. No search was run while writing.
+
 ## Systems
 
 | System | Documents | Tools | Cases | Runs |
