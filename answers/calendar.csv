@@ -4,7 +4,7 @@ DOC-062,2026-02-12,email,similar,6,,north,-,Granby General Store; Rob Keane,Cust
 DOC-063,2026-02-12,email,ordinary,,,all,-,Elaine Porter,Cake for the certificate,,,
 DOC-064,2026-05-05,email,ordinary,,,all,-,Kim Sato,New web address for the time sheets,,,
 DOC-065,2025-09-24,complaint,similar,8,,south,E-420,Magnolia Home,Loose handle on one E-420 basket; screw tightened,"Same product eight months earlier, one unit",yes,
-DOC-066,2026-01-30,email,ordinary,,,all,-,Kim Sato,Search in the web shop now understands codes without the dash,,,
+DOC-066,2026-01-30,email,ordinary,,,all,-,Kim Sato,Search in the web shop now understands codes without the dash,,,yes
 DOC-067,2025-03-04,email,similar,9,,west,F-015,Vista Appliances; Rob Keane,Customer asks for a demonstration F-015,Same product and zone seven months earlier,,
 DOC-068,2025-07-24,email,ordinary,,,south,-,Bill Tasker; Theo Lang,The south warehouse gate squeaks,,,
 DOC-069,2025-09-26,email,ordinary,,weekly_stock,west,all twelve,Omar Pruitt,"Friday stock count of the west warehouse, every product",,,
@@ -21,7 +21,7 @@ DOC-079,2026-03-10,policy,ordinary,,,all,-,Elaine Porter,Training records: where
 DOC-080,2025-05-06,news,similar,10,,north,-,-,VoltHaus coffee week in its northern stores,"Same rival a year earlier, coffee makers, north only",,
 DOC-081,2025-03-10,email,ordinary,,,south,-,Delacroix Stores; Tess Albrecht,Customer asks for a statement of account for the auditor,,,
 DOC-082,2025-08-20,email,similar,2,,all,B-110,Silvia Marin; Dan Whitcomb,Orrin announces a stronger carton for the B-110 from December,"Three months earlier, about packaging",,
-DOC-083,2025-12-10,email,ordinary,,,west,-,Redwood Kitchens; Imogen Fry,Customer asks for a paper calendar,,,
+DOC-083,2025-12-10,email,ordinary,,,west,-,Redwood Kitchens; Imogen Fry,Customer asks for a paper calendar,,,yes
 DOC-084,2026-03-16,email,ordinary,,,all,-,Kim Sato,Printer lease: new machines on the 27th,,,
 DOC-085,2025-01-07,email,ordinary,,,all,-,Helen Marsh,"New year note: thanks, and the company turns twenty-five in 2027",,,
 DOC-086,2026-05-29,email,ordinary,,weekly_stock,north,all twelve,Walt Jensen,"Friday stock count of the north warehouse, every product",,,
@@ -136,7 +136,7 @@ DOC-194,2025-01-31,email,ordinary,,weekly_stock,west,all twelve,Omar Pruitt,"Fri
 DOC-195,2025-07-11,email,ordinary,,weekly_stock,east,all twelve,Nadia Brooks,"Friday stock count of the east warehouse, every product",,,
 DOC-196,2025-12-05,email,ordinary,,weekly_stock,west,all twelve,Omar Pruitt,"Friday stock count of the west warehouse, every product",,,
 DOC-197,2026-04-02,email,ordinary,,monthly_orders,all,-,Rob Keane,Units delivered per zone in 2026-03,,,
-DOC-198,2026-03-12,email,similar,3,,south,-,Palmetto Goods; Tess Albrecht,Customer asks to pay by card; bank transfer remains the only way,"Another zone, after the drop, terms unchanged",,
+DOC-198,2026-03-12,email,similar,3,,south,-,Palmetto Goods; Tess Albrecht,Customer asks to pay by card; bank transfer remains the only way,"Another zone, after the drop, terms unchanged",,yes
 DOC-199,2026-02-26,email,ordinary,,,all,-,Kim Sato,Old phones: bring them back,,,
 DOC-200,2025-12-22,email,ordinary,,,all,-,Helen Marsh,End of year thanks,,,
 DOC-201,2026-04-13,email,ordinary,,,west,-,Tumbleweed Stores; Rob Keane,Customer asks about shop fitting contacts,,,
@@ -174,7 +174,7 @@ DOC-232,2026-05-11,policy,ordinary,,,all,-,Marcus Bell,Approving invoices: who s
 DOC-233,2025-05-12,contract,ordinary,,,all,-,Priya Nair,Maintenance of the forklifts,,,
 DOC-234,2026-06-12,news,ordinary,,,west,-,-,Bristol Flats starts a Sunday market,,,
 DOC-235,2026-02-05,complaint,ordinary,,,west,B-125,Canyon Trading,Customer wanted the driver to wait for a signature,,,
-DOC-236,2025-12-15,email,ordinary,,,all,-,Kim Sato,IT desk hours between the holidays,,,
+DOC-236,2025-12-15,email,ordinary,,,all,-,Kim Sato,IT desk hours between the holidays,,,yes
 DOC-237,2025-08-07,contract,ordinary,,,all,-,Imani Cole,Printing of the 2026 catalogue,,,
 DOC-238,2026-04-03,email,ordinary,,weekly_stock,south,all twelve,Rosa Delgado,"Friday stock count of the south warehouse, every product",,,
 DOC-239,2026-03-27,email,ordinary,,weekly_stock,north,all twelve,Walt Jensen,"Friday stock count of the north warehouse, every product",,,
@@ -285,7 +285,7 @@ DOC-343,2026-04-22,email,ordinary,,,north,-,Walt Jensen; Theo Lang,Bird nest abo
 DOC-344,2025-12-08,policy,ordinary,,,all,-,Elaine Porter,Gifts from suppliers,,,
 DOC-345,2025-11-17,email,ordinary,,,east,-,Nadia Brooks; Elaine Porter,New lockers in the east warehouse,,,
 DOC-346,2026-03-26,email,similar,7,,all,D-050,Joanne Reed,The D-050 stays at 25.50 for the spring,"Eight months later, no change",,
-DOC-347,2026-01-05,email,ordinary,,,all,-,Kim Sato,New calendar template for 2026,,,
+DOC-347,2026-01-05,email,ordinary,,,all,-,Kim Sato,New calendar template for 2026,,,yes
 DOC-348,2026-01-23,email,ordinary,,,all,-,Marcus Bell; Helen Marsh,Dates for the auditors' visit,,,
 DOC-349,2026-01-20,news,similar,6,,west,-,-,High water closes the shore road at Coronel for a Sunday morning,"Same month, another zone, a few hours on a Sunday",,
 DOC-350,2025-05-09,email,ordinary,,weekly_stock,west,all twelve,Omar Pruitt,"Friday stock count of the west warehouse, every product",,,
@@ -343,7 +343,7 @@ DOC-401,2025-02-24,email,ordinary,,,all,-,Marcus Bell,"Year-end closing done, th
 DOC-402,2025-03-14,email,ordinary,,weekly_stock,north,all twelve,Walt Jensen,"Friday stock count of the north warehouse, every product",,,
 DOC-403,2026-03-09,news,ordinary,,,south,-,-,Marlow bridge gets a coat of paint,,,
 DOC-404,2025-10-27,email,ordinary,,,all,-,Helen Marsh,Open door hour on Thursdays,,,
-DOC-405,2025-12-23,minutes,ordinary,,,all,-,Theo Lang; Rosa Delgado; Nadia Brooks; Omar Pruitt; Walt Jensen,"Shift leads call, December: keys and holidays",,,
+DOC-405,2025-12-23,minutes,ordinary,,,all,-,Theo Lang; Rosa Delgado; Nadia Brooks; Omar Pruitt; Walt Jensen,"Shift leads call, December: keys and holidays",,,yes
 DOC-406,2025-11-07,email,ordinary,,weekly_stock,north,all twelve,Walt Jensen,"Friday stock count of the north warehouse, every product",,,
 DOC-407,2026-04-09,minutes,similar,5,,all,-,Marcus Bell; Priya Nair; Joanne Reed,"Monthly figures for March 2026, shipping by zone","Three months later, figures without comment",,
 DOC-408,2026-02-17,minutes,ordinary,,,all,-,Priya Nair; Marcus Bell,Quotes for two new vans,,,
@@ -378,14 +378,14 @@ DOC-436,2025-02-03,email,ordinary,,,east,-,Nadia Brooks; Kim Sato,Printer in the
 DOC-437,2025-10-16,minutes,similar,3,,all,-,Marcus Bell; Lena Ortiz,"Credit committee, October: a balance of 212 dollars written off, terms stay as they are","Three months earlier, tiny amount",,
 DOC-438,2026-06-09,email,similar,7,,south,D-050,Marlow County Schools; Rob Keane,"Schools ask for a quote on 60 D-050, to be decided in the autumn","Eleven months later, only a quote",,
 DOC-439,2025-09-05,email,similar,2,,all,B-110,Joanne Reed,The B-110 goes from 56.00 to 54.00 on September 8 in all zones,"Two months earlier, a decrease and in every zone",,
-DOC-440,2026-03-05,minutes,ordinary,,,all,-,Helen Marsh; Elaine Porter,"Staff meeting, March 5",,,
+DOC-440,2026-03-05,minutes,ordinary,,,all,-,Helen Marsh; Elaine Porter,"Staff meeting, March 5",,,yes
 DOC-441,2026-02-13,news,ordinary,,,all,-,-,Column: why shop windows still matter,,,
 DOC-442,2025-01-10,email,ordinary,,weekly_stock,south,all twelve,Bill Tasker,"Friday stock count of the south warehouse, every product",,,
 DOC-443,2026-02-18,complaint,similar,2,,south,B-110,Delacroix Stores,Invoice listed 12 B-110 and 10 had been delivered; the other 2 were on the next truck,"Same product and zone, three months later, a quantity and not a price",,
 DOC-444,2026-01-27,email,similar,8,,all,E-420,Dan Whitcomb; Lena Ortiz,Asks sales for their spring estimate for the E-420,"Four months earlier, a routine question",,
 DOC-445,2025-04-10,email,similar,4,,all,D-075,Claire Dubois; Dan Whitcomb,One print run of D-075 leaflets has two pages swapped; new leaflets on the way,"Another product, four months earlier, paper and not a part",,
 DOC-446,2026-03-18,email,ordinary,,,south,-,Port Lenox football club; Lena Ortiz,"Sponsorship request, a kettle for the raffle",,,
-DOC-447,2026-01-15,complaint,ordinary,,,south,D-075,Palmetto Goods,Customer asked why the box has two barcodes,,,
+DOC-447,2026-01-15,complaint,ordinary,,,south,D-075,Palmetto Goods,Customer asked why the box has two barcodes,,,yes
 DOC-448,2026-06-19,email,ordinary,,weekly_stock,east,all twelve,Nadia Brooks,"Friday stock count of the east warehouse, every product",,,
 DOC-449,2025-09-02,email,ordinary,,monthly_orders,all,-,Rob Keane,Units delivered per zone in 2025-08,,,
 DOC-450,2026-02-11,email,similar,3,,east,-,Nadia Brooks; Theo Lang,New rubber seals on the doors of the east warehouse,"Same zone and month, building upkeep with no effect on work",,

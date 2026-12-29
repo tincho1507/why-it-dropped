@@ -5,6 +5,11 @@
     "sql": "SELECT units FROM sales JOIN customers USING (customer_id) WHERE name='Harbor Light Home' AND product_id='F-015' AND sale_date='2026-03-05'"
   },
   {
+    "doc_id": "DOC-098",
+    "text": "54.50",
+    "sql": "SELECT list_price FROM prices WHERE product_id='B-110' AND zone='west' AND valid_from='2025-12-01'"
+  },
+  {
     "doc_id": "DOC-108",
     "text": "15,086.75",
     "sql": "SELECT total_cost FROM shipping_costs WHERE month='2025-07' AND zone='north'"
@@ -68,6 +73,11 @@
     "doc_id": "DOC-212",
     "text": "47.00",
     "sql": "SELECT list_price FROM prices WHERE product_id='D-075' AND zone='south'"
+  },
+  {
+    "doc_id": "DOC-241",
+    "text": "38.00",
+    "sql": "SELECT unit_cost FROM products WHERE product_id='A-200'"
   },
   {
     "doc_id": "DOC-280",
@@ -185,6 +195,11 @@
     "sql": "SELECT list_price FROM prices WHERE product_id='B-110' AND zone='south' AND valid_from='2025-09-08'"
   },
   {
+    "doc_id": "DOC-443",
+    "text": "10",
+    "sql": "SELECT units FROM sales JOIN customers USING (customer_id) WHERE name='Delacroix Stores' AND product_id='B-110' AND sale_date='2026-02-02'"
+  },
+  {
     "doc_id": "DOC-451",
     "text": "16",
     "sql": "SELECT units FROM sales JOIN customers USING (customer_id) WHERE name='Pinehurst Home Center' AND product_id='A-210' AND sale_date='2025-10-16'"
@@ -203,5 +218,50 @@
     "doc_id": "DOC-480",
     "text": "6",
     "sql": "SELECT units FROM sales JOIN customers USING (customer_id) WHERE name='Milburn Kitchens' AND product_id='C-301' AND sale_date='2025-06-16' AND units=6"
+  },
+  {
+    "doc_id": "DOC-499",
+    "text": "55.00",
+    "sql": "SELECT list_price FROM prices WHERE product_id='A-200' AND zone='north'"
+  },
+  {
+    "doc_id": "DOC-499",
+    "text": "38.00",
+    "sql": "SELECT unit_cost FROM products WHERE product_id='A-200'"
+  },
+  {
+    "doc_id": "DOC-499",
+    "text": "17.00",
+    "sql": "SELECT list_price - unit_cost FROM prices JOIN products USING (product_id) WHERE product_id='A-200' AND zone='north'"
+  },
+  {
+    "doc_id": "DOC-499",
+    "text": "30.00",
+    "sql": "SELECT list_price FROM prices WHERE product_id='B-125' AND zone='north'"
+  },
+  {
+    "doc_id": "DOC-499",
+    "text": "21.00",
+    "sql": "SELECT unit_cost FROM products WHERE product_id='B-125'"
+  },
+  {
+    "doc_id": "DOC-499",
+    "text": "9.00",
+    "sql": "SELECT list_price - unit_cost FROM prices JOIN products USING (product_id) WHERE product_id='B-125' AND zone='north'"
+  },
+  {
+    "doc_id": "DOC-499",
+    "text": "40.00",
+    "sql": "SELECT list_price FROM prices WHERE product_id='F-030' AND zone='north' AND valid_from='2025-01-01'"
+  },
+  {
+    "doc_id": "DOC-499",
+    "text": "28.00",
+    "sql": "SELECT unit_cost FROM products WHERE product_id='F-030'"
+  },
+  {
+    "doc_id": "DOC-499",
+    "text": "12.00",
+    "sql": "SELECT list_price - unit_cost FROM prices JOIN products USING (product_id) WHERE product_id='F-030' AND zone='north' AND valid_from='2025-01-01'"
   }
 ]
