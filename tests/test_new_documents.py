@@ -9,6 +9,9 @@ from pathlib import Path
 
 import pytest
 
+from why_it_dropped.documents import DOCS_DIR
+from why_it_dropped.reports import render, template_rows
+
 ANSWERS = Path(__file__).resolve().parents[1] / "answers"
 TYPES = {"email", "minutes", "contract", "complaint", "policy", "news"}
 # Values that join two key documents, and names that would work as a second link.
@@ -134,3 +137,86 @@ def test_few_documents_dismiss_themselves_or_joke(calendar):
     similar = [row for row in calendar.values() if row["group"] == "similar"]
     assert sum(row["says_harmless"] == "yes" for row in similar) <= len(similar) / 3
     assert sum(row["humour"] == "yes" for row in calendar.values()) <= len(calendar) / 10
+
+
+def test_template_reports_match_the_database(db):
+    for row in template_rows():
+        path = DOCS_DIR / f"{row['id']}.md"
+        assert path.read_text(encoding="utf-8") == render(row, db), row["id"]
+
+
+def test_ids_are_unique_and_complete(docs):
+    files = sorted(DOCS_DIR.glob("*.md"))
+    ids = [re.search(r"^id: (.*)$", path.read_text(encoding="utf-8"), re.M)[1] for path in files]
+    assert ids == [path.stem for path in files] == [f"DOC-{n:03}" for n in range(1, 501)]
+    assert len(docs) == 500
+
+
+def test_customers_are_only_tied_to_products_they_buy(new_docs, calendar, db):
+    """DOC-188 is the exception: a shop that does not stock the D-050 asks for a sample."""
+    bought = set(
+        db.execute("SELECT DISTINCT name, product_id FROM sales JOIN customers USING (customer_id)")
+    )
+    names = {row[0] for row in db.execute("SELECT name FROM customers")}
+    wrong = {
+        doc.id
+        for doc in new_docs.values()
+        if doc.type == "complaint"
+        or calendar[doc.id]["people"].split("; ")[0] in names
+        or doc.id == "DOC-188"
+        for name in names
+        if name in doc.body
+        for product in re.findall(r"\b[A-F]-\d{3}\b", doc.body)
+        if (name, product) not in bought
+    }
+    assert wrong == {"DOC-188"}
+
+
+QUIET = [
+    # case, zones, first day, last day, product pattern
+    (1, "north", "2026-02-15", "2026-04-05", None),
+    (2, "south", "2025-10-15", "2025-12-05", None),
+    (3, "east", "2026-01-05", "2026-03-05", None),
+    (4, "west", "2025-07-15", "2025-09-10", r"c-310"),
+    (6, "north", "2025-12-28", "2026-02-05", None),
+    (7, None, "2025-05-20", "2025-08-05", r"d-050"),
+    (8, None, "2026-02-10", "2026-06-30", r"e-420"),
+    (9, "west", "2025-08-15", "2025-12-31", r"f-0\d\d|\birons?\b|steamer"),
+    (10, "east", "2026-03-20", "2026-05-10", r"a-200|\bblenders?\b"),
+]
+# Read one by one in the review of the 440 documents.
+QUIET_REVIEWED = {
+    1: {"DOC-072"},
+    2: {"DOC-270"},
+    3: {"DOC-450"},
+    4: {"DOC-428", "DOC-491"},
+    6: {"DOC-241", "DOC-381"},
+    7: set(),
+    8: set(),
+    9: {"DOC-299", "DOC-328", "DOC-336"},
+    10: {"DOC-244", "DOC-292", "DOC-369", "DOC-400"},
+}
+
+
+@pytest.mark.parametrize(("case_id", "zone", "first", "last", "product"), QUIET)
+def test_quiet_windows_hold_only_reviewed_documents(
+    new_docs, calendar, case_id, zone, first, last, product
+):
+    limits = {9: ("2025-09-15", "2025-11-10")}  # The zone of case 9 has a shorter window.
+    start, end = limits.get(case_id, (first, last))
+    found = set()
+    for doc in new_docs.values():
+        row = calendar[doc.id]
+        if row["template"]:
+            continue
+        in_zone = start <= doc.date <= end and zone and row["zone"] == zone
+        text = f"{doc.title} {doc.body}".lower()
+        if in_zone or (first <= doc.date <= last and product and re.search(product, text)):
+            found.add(doc.id)
+    assert found == QUIET_REVIEWED[case_id]
+
+
+def test_new_documents_hold_no_cause_code(new_docs, codes):
+    for doc in new_docs.values():
+        text = re.sub(r"[_\-\s]+", " ", f"{doc.title} {doc.body}".lower())
+        assert not [code for code in codes if code.replace("_", " ") in text], doc.id
