@@ -10,6 +10,11 @@
     "sql": "SELECT list_price FROM prices WHERE product_id='B-110' AND zone='west' AND valid_from='2025-12-01'"
   },
   {
+    "doc_id": "DOC-102",
+    "text": "54.50",
+    "sql": "SELECT list_price FROM prices WHERE product_id='B-110' AND zone='south' AND valid_from='2025-12-01'"
+  },
+  {
     "doc_id": "DOC-108",
     "text": "15,086.75",
     "sql": "SELECT total_cost FROM shipping_costs WHERE month='2025-07' AND zone='north'"
@@ -75,6 +80,11 @@
     "sql": "SELECT list_price FROM prices WHERE product_id='D-075' AND zone='south'"
   },
   {
+    "doc_id": "DOC-227",
+    "text": "8",
+    "sql": "SELECT units FROM sales JOIN customers USING (customer_id) WHERE name='Tolliver Housewares' AND product_id='E-402' AND sale_date='2026-05-22'"
+  },
+  {
     "doc_id": "DOC-241",
     "text": "38.00",
     "sql": "SELECT unit_cost FROM products WHERE product_id='A-200'"
@@ -98,6 +108,11 @@
     "doc_id": "DOC-341",
     "text": "4",
     "sql": "SELECT units FROM sales JOIN customers USING (customer_id) WHERE name='Tumbleweed Stores' AND product_id='D-075' AND sale_date='2025-04-04'"
+  },
+  {
+    "doc_id": "DOC-346",
+    "text": "25.50",
+    "sql": "SELECT list_price FROM prices WHERE product_id='D-050' AND zone='north' AND valid_from='2025-07-01'"
   },
   {
     "doc_id": "DOC-373",
@@ -218,6 +233,11 @@
     "doc_id": "DOC-480",
     "text": "6",
     "sql": "SELECT units FROM sales JOIN customers USING (customer_id) WHERE name='Milburn Kitchens' AND product_id='C-301' AND sale_date='2025-06-16' AND units=6"
+  },
+  {
+    "doc_id": "DOC-487",
+    "text": "4",
+    "sql": "SELECT SUM(units) FROM returns WHERE product_id='C-310' AND zone='west' AND return_date LIKE '2026-03%'"
   },
   {
     "doc_id": "DOC-499",

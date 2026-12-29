@@ -96,7 +96,7 @@ DOC-154,2026-05-08,email,ordinary,,,west,-,Harbor Light Home; Tess Albrecht,Cust
 DOC-155,2025-11-24,email,ordinary,,,all,-,Tess Albrecht,Expense claims before the year ends,,,
 DOC-156,2025-02-10,email,ordinary,,,all,-,Elaine Porter,First aid course: six places,,,
 DOC-157,2025-11-14,email,ordinary,,weekly_stock,south,all twelve,Bill Tasker,"Friday stock count of the south warehouse, every product",,,
-DOC-158,2026-05-18,complaint,ordinary,,,north,C-301,Aldous Kitchenware,Customer found a glove in a carton,,,
+DOC-158,2026-05-18,complaint,ordinary,,,north,C-301,Aldous Kitchenware,Customer found a glove in a carton,,,yes
 DOC-159,2026-01-26,contract,ordinary,,,all,-,Elaine Porter,Language course for staff,,,
 DOC-160,2025-06-06,email,ordinary,,weekly_stock,east,all twelve,Nadia Brooks,"Friday stock count of the east warehouse, every product",,,
 DOC-161,2025-03-11,policy,ordinary,,,all,-,Theo Lang,Visitors in the warehouses,,,
@@ -140,7 +140,7 @@ DOC-198,2026-03-12,email,similar,3,,south,-,Palmetto Goods; Tess Albrecht,Custom
 DOC-199,2026-02-26,email,ordinary,,,all,-,Kim Sato,Old phones: bring them back,,,
 DOC-200,2025-12-22,email,ordinary,,,all,-,Helen Marsh,End of year thanks,,,
 DOC-201,2026-04-13,email,ordinary,,,west,-,Tumbleweed Stores; Rob Keane,Customer asks about shop fitting contacts,,,
-DOC-202,2026-04-10,email,ordinary,,,south,-,Rosa Delgado; Theo Lang,The warehouse cat has a name,,,
+DOC-202,2026-04-10,email,ordinary,,,south,-,Rosa Delgado; Theo Lang,The warehouse cat has a name,,,yes
 DOC-203,2025-10-15,news,similar,6,,north,-,-,Pinehurst harvest fair closes the main square for a Sunday,"Same zone three months earlier, a square on a Sunday",,
 DOC-204,2025-09-30,email,ordinary,,,all,-,Marcus Bell,Quarter closing: send your open invoices,,,
 DOC-205,2025-03-03,email,ordinary,,monthly_orders,all,-,Rob Keane,Units delivered per zone in 2025-02,,,
@@ -190,7 +190,7 @@ DOC-248,2026-05-12,minutes,ordinary,,,all,-,Theo Lang; Priya Nair,"Warehouse saf
 DOC-249,2025-02-03,email,ordinary,,monthly_orders,all,-,Rob Keane,Units delivered per zone in 2025-01,,,
 DOC-250,2026-05-15,email,ordinary,,,east,-,Nadia Brooks; Theo Lang,Summer students for the east again,,,
 DOC-251,2025-09-16,email,similar,1,,north,A-200,Carl Dempsey; Dan Whitcomb,Brightwell invites Dan to see the plant in October and changes the carton tape,"Six months earlier, friendly, nothing about money or deliveries",,
-DOC-252,2026-05-21,news,similar,6,,north,-,-,Rock nets go up at Kestrel Pass; both lanes stay open,"Same place four months later, no closure",,
+DOC-252,2026-05-21,news,similar,6,,north,-,-,Rock nets go up at Kestrel Pass; both lanes stay open,"Same place four months later, no closure",yes,
 DOC-253,2026-06-17,minutes,ordinary,,,all,-,Kim Sato; Arun Mehta,Web shop on phones: test results,,,
 DOC-254,2025-04-25,email,ordinary,,weekly_stock,south,all twelve,Bill Tasker,"Friday stock count of the south warehouse, every product",,,
 DOC-255,2025-10-08,email,ordinary,,,all,-,Elaine Porter,Flu vaccination: list closes on Friday,,,
@@ -202,7 +202,7 @@ DOC-260,2025-09-05,email,ordinary,,weekly_stock,south,all twelve,Bill Tasker,"Fr
 DOC-261,2025-09-01,email,ordinary,,,all,-,Helen Marsh,Friday afternoons back to normal,,,
 DOC-262,2026-04-21,minutes,similar,9,,all,F-015; F-030; E-402,Dan Whitcomb; Grace Lindqvist,"Quarterly call with Pallas: pallets, paperwork, summer closing","Six months later, routine",,
 DOC-263,2025-05-19,news,ordinary,,,east,-,-,Dunmore opens a cycle path along the river,,,
-DOC-264,2026-06-02,complaint,ordinary,,,west,D-075,Vista Appliances,Handle wrapped too tightly to open without scissors,,,
+DOC-264,2026-06-02,complaint,ordinary,,,west,D-075,Vista Appliances,Handle wrapped too tightly to open without scissors,,,yes
 DOC-265,2026-01-28,email,ordinary,,,south,-,Rosa Delgado; Theo Lang,First three weeks as shift lead,,,
 DOC-266,2025-09-22,email,ordinary,,,all,-,Kim Sato,Meeting room screen works again,,,
 DOC-267,2025-06-05,news,ordinary,,,all,-,-,Industry survey: shoppers read manuals online,,,
@@ -241,14 +241,14 @@ DOC-299,2025-10-17,minutes,similar,9,,west,C-301; D-075,Theo Lang; Omar Pruitt,"
 DOC-300,2026-06-26,email,ordinary,,weekly_stock,west,all twelve,Omar Pruitt,"Friday stock count of the west warehouse, every product",,,
 DOC-301,2025-03-17,email,ordinary,,,east,-,Whitlock Appliances; Rob Keane,Customer has a new buyer,,,
 DOC-302,2025-05-05,email,ordinary,,monthly_returns,all,-,Paula Finch,Units returned per zone in 2025-04,,,
-DOC-303,2026-04-03,email,ordinary,,,all,-,Helen Marsh,Parking behind the office: thanks to the church,,,
+DOC-303,2026-04-03,email,ordinary,,,all,-,Helen Marsh,Parking behind the office: thanks to the church,,,yes
 DOC-304,2026-03-02,email,ordinary,,monthly_orders,all,-,Rob Keane,Units delivered per zone in 2026-02,,,
 DOC-305,2026-04-24,email,ordinary,,weekly_stock,north,all twelve,Walt Jensen,"Friday stock count of the north warehouse, every product",,,
 DOC-306,2026-02-06,email,ordinary,,,south,-,Magnolia Home; Tess Albrecht,Payment sent to the old bank account; found,,,
 DOC-307,2025-10-02,email,ordinary,,monthly_orders,all,-,Rob Keane,Units delivered per zone in 2025-09,,,
 DOC-308,2025-02-07,email,ordinary,,weekly_stock,north,all twelve,Walt Jensen,"Friday stock count of the north warehouse, every product",,,
 DOC-309,2025-12-17,complaint,ordinary,,,east,C-301,Copperfield Home,Invoice for a C-301 order had last year's logo,,,
-DOC-310,2026-05-20,email,ordinary,,,all,-,Elaine Porter,Summer party: same place as last year,,,
+DOC-310,2026-05-20,email,ordinary,,,all,-,Elaine Porter,Summer party: same place as last year,,,yes
 DOC-311,2026-01-08,policy,ordinary,,,all,-,Marcus Bell,Travel rate per mile for 2026,,,
 DOC-312,2025-12-02,email,ordinary,,monthly_orders,all,-,Rob Keane,Units delivered per zone in 2025-11,,,
 DOC-313,2026-02-16,email,ordinary,,,west,-,Omar Pruitt; Priya Nair,New bicycle stand in the west,,,
@@ -356,7 +356,7 @@ DOC-414,2025-06-19,contract,similar,4,,all,C-301; C-310,Anja Vogel; Dan Whitcomb
 DOC-415,2026-03-04,complaint,ordinary,,,west,C-301,Mesa Verde Goods,Customer got a call about a delivery that was not theirs,,,
 DOC-416,2025-04-23,email,similar,7,,west,D-050,Cascade Home; Rob Keane,Customer asks for the D-050 in red; it only comes in steel,"Same product three months earlier, a question",,
 DOC-417,2025-10-31,email,ordinary,,,all,-,Marcus Bell; Lena Ortiz,Budget drafts: two still missing,,,
-DOC-418,2026-06-18,email,ordinary,,,west,-,Omar Pruitt; Theo Lang,A new kettle for the west canteen,,,
+DOC-418,2026-06-18,email,ordinary,,,west,-,Omar Pruitt; Theo Lang,A new kettle for the west canteen,,,yes
 DOC-419,2025-01-09,email,ordinary,,,all,-,Kim Sato,Old monitors free to take home,,,
 DOC-420,2026-01-09,email,ordinary,,weekly_stock,west,all twelve,Omar Pruitt,"Friday stock count of the west warehouse, every product",,,
 DOC-421,2026-04-01,news,ordinary,,,all,-,-,Trade paper: fair moves to a larger hall,,,
@@ -404,8 +404,8 @@ DOC-462,2026-02-02,minutes,ordinary,,,all,-,Lena Ortiz; Rob Keane; Imogen Fry,"S
 DOC-463,2025-06-27,email,ordinary,,,all,-,Kim Sato,Web shop password reset now takes one step,,,
 DOC-464,2025-03-28,email,ordinary,,,west,-,Omar Pruitt; Theo Lang,Floor plate in bay 4 repaired,,,
 DOC-465,2025-01-29,email,similar,9,,all,F-015; F-030,Grace Lindqvist; Dan Whitcomb,Pallas keeps its garment care prices for 2025,"Nine months earlier, no change",,
-DOC-466,2026-06-08,email,ordinary,,,all,-,Marcus Bell; Tess Albrecht,New form for travel claims,,,
-DOC-467,2026-05-13,email,similar,8,,all,E-402,Grace Lindqvist; Dan Whitcomb,Pallas confirms its usual weekly E-402 delivery for June,"Same month, another product, supply normal",,
+DOC-466,2026-06-08,email,ordinary,,,all,-,Marcus Bell; Tess Albrecht,New form for travel claims,,,yes
+DOC-467,2026-05-13,email,similar,8,,all,E-402,Grace Lindqvist; Dan Whitcomb,Pallas confirms its usual weekly E-402 delivery for June,"Same month, another product, supply normal",yes,
 DOC-468,2025-04-03,email,ordinary,,,all,-,Kim Sato,Phone system: how to transfer a call,,,yes
 DOC-469,2026-06-30,email,ordinary,,monthly_returns,all,-,Paula Finch,Units returned per zone in 2026-06,,,
 DOC-470,2025-06-26,policy,similar,3,,all,-,Marcus Bell,"Opening a new trade account: forms, two references, first order prepaid","New accounts only, seven months earlier",,
@@ -425,8 +425,8 @@ DOC-483,2025-07-10,minutes,ordinary,,,all,-,Imani Cole; Joanne Reed; Arun Mehta,
 DOC-484,2026-04-10,email,ordinary,,weekly_stock,east,all twelve,Nadia Brooks,"Friday stock count of the east warehouse, every product",,,
 DOC-485,2025-08-04,email,ordinary,,,all,-,Elaine Porter,Lost and found: umbrellas,,,
 DOC-486,2025-05-22,complaint,similar,9,,west,F-015,Redwood Kitchens,White spots on a shirt from an F-015; hard water,"Same product and zone five months earlier, one shopper",,
-DOC-487,2026-04-02,email,similar,4,,west,C-310,Omar Pruitt; Priya Nair,"Returns corner in the west for March: 4 C-310, all opened by mistake","Same product and zone seven months later, normal number",,
-DOC-488,2026-03-27,email,ordinary,,,all,-,Marcus Bell,Quarter closing: open invoices by Tuesday,,,
+DOC-487,2026-04-02,email,similar,4,,west,C-310,Omar Pruitt; Priya Nair,"Returns corner in the west for March: 4 C-310, all opened by mistake","Same product and zone seven months later, normal number",yes,
+DOC-488,2026-03-27,email,ordinary,,,all,-,Marcus Bell,Quarter closing: open invoices by Tuesday,,,yes
 DOC-489,2025-07-30,policy,similar,1,,all,-,Dan Whitcomb,"How purchase orders are placed: forecast on the 15th, orders on the 20th, written confirmation","General rule, no supplier or incident",,
 DOC-490,2025-05-13,email,ordinary,,,east,-,Sayer Household; Tess Albrecht,Payment arrived without a reference,,,
 DOC-491,2025-09-04,complaint,ordinary,,,north,C-310,Granby General Store,Customer wants to be called and not mailed,,,
