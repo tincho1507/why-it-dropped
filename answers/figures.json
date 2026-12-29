@@ -5,6 +5,26 @@
     "sql": "SELECT units FROM sales JOIN customers USING (customer_id) WHERE name='Harbor Light Home' AND product_id='F-015' AND sale_date='2026-03-05'"
   },
   {
+    "doc_id": "DOC-108",
+    "text": "15,086.75",
+    "sql": "SELECT total_cost FROM shipping_costs WHERE month='2025-07' AND zone='north'"
+  },
+  {
+    "doc_id": "DOC-108",
+    "text": "15,376.25",
+    "sql": "SELECT total_cost FROM shipping_costs WHERE month='2025-07' AND zone='south'"
+  },
+  {
+    "doc_id": "DOC-108",
+    "text": "15,032.26",
+    "sql": "SELECT total_cost FROM shipping_costs WHERE month='2025-07' AND zone='east'"
+  },
+  {
+    "doc_id": "DOC-108",
+    "text": "15,441.35",
+    "sql": "SELECT total_cost FROM shipping_costs WHERE month='2025-07' AND zone='west'"
+  },
+  {
     "doc_id": "DOC-115",
     "text": "5",
     "sql": "SELECT units FROM sales JOIN customers USING (customer_id) WHERE name='Aldous Kitchenware' AND product_id='D-075' AND sale_date='2025-03-04'"
@@ -65,6 +85,11 @@
     "sql": "SELECT SUM(units) FROM returns WHERE return_date LIKE '2026-03%'"
   },
   {
+    "doc_id": "DOC-378",
+    "text": "8",
+    "sql": "SELECT units FROM sales JOIN customers USING (customer_id) WHERE name='Bexley Kitchens' AND product_id='E-402' AND sale_date='2025-07-17'"
+  },
+  {
     "doc_id": "DOC-388",
     "text": "4",
     "sql": "SELECT units FROM sales JOIN customers USING (customer_id) WHERE name='Old Harbor Goods' AND product_id='B-125' AND sale_date='2025-02-06'"
@@ -95,6 +120,16 @@
     "sql": "SELECT total_cost FROM shipping_costs WHERE month='2026-03' AND zone='west'"
   },
   {
+    "doc_id": "DOC-414",
+    "text": "30.00",
+    "sql": "SELECT unit_cost FROM products WHERE product_id='C-301'"
+  },
+  {
+    "doc_id": "DOC-414",
+    "text": "45.00",
+    "sql": "SELECT unit_cost FROM products WHERE product_id='C-310'"
+  },
+  {
     "doc_id": "DOC-438",
     "text": "25.50",
     "sql": "SELECT list_price FROM prices WHERE product_id='D-050' AND zone='south' AND valid_from='2025-07-01'"
@@ -123,5 +158,10 @@
     "doc_id": "DOC-465",
     "text": "28.00",
     "sql": "SELECT unit_cost FROM products WHERE product_id='F-030'"
+  },
+  {
+    "doc_id": "DOC-480",
+    "text": "6",
+    "sql": "SELECT units FROM sales JOIN customers USING (customer_id) WHERE name='Milburn Kitchens' AND product_id='C-301' AND sale_date='2025-06-16' AND units=6"
   }
 ]

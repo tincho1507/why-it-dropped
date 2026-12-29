@@ -31,7 +31,7 @@ DOC-089,2026-03-30,contract,ordinary,,,all,-,Kim Sato,Phone and internet for the
 DOC-090,2025-07-08,complaint,ordinary,,,south,B-125,Delacroix Stores,Customer got the B-125 invoice of another shop,,,
 DOC-091,2025-01-27,email,ordinary,,,all,-,Tess Albrecht,Tax forms are ready to collect,,,
 DOC-092,2026-04-06,email,ordinary,,monthly_returns,all,-,Paula Finch,Units returned per zone in 2026-03,,,
-DOC-093,2025-09-02,email,ordinary,,,south,-,Bill Tasker; Kim Sato,The time clock in the south is four minutes fast,,,
+DOC-093,2025-09-02,email,ordinary,,,south,-,Bill Tasker; Kim Sato,The time clock in the south is four minutes fast,,,yes
 DOC-094,2025-10-22,email,ordinary,,,north,-,Walt Jensen; Priya Nair,Request for better lamps in the north car park,,,
 DOC-095,2025-05-15,email,similar,5,,all,-,Tess Albrecht; Priya Nair,Fuel cards for the company vans renewed,"Own vans and not customer shipments, seven months earlier",,
 DOC-096,2026-05-27,email,similar,10,,south,A-200,Tidewater Home; Arun Mehta,Customer asks for A-200 photographs for their website,"Same product, another zone, the month after",,
@@ -225,9 +225,9 @@ DOC-283,2025-06-20,email,ordinary,,,all,-,Helen Marsh,Summer party: thank you,,,
 DOC-284,2025-03-26,complaint,similar,4,,west,C-310,Canyon Trading,One C-310 arrived without its manual; sent as a PDF,"Same product and zone, five months earlier, a leaflet",,
 DOC-285,2025-11-20,contract,ordinary,,,all,-,Elaine Porter,Occupational health check-ups,,,
 DOC-286,2025-11-05,email,ordinary,,,all,-,Kim Sato,Shared drive: tidy up folders older than five years,,,
-DOC-287,2025-06-25,email,similar,9,,west,F-030,Pacific Lane Home; Rob Keane,Customer asks how to hang the display steamer,"Another product, same zone, four months earlier",,
+DOC-287,2025-06-25,email,similar,9,,west,F-030,Pacific Lane Home; Rob Keane,Customer asks how to hang the display steamer,"Another product, same zone, four months earlier",,yes
 DOC-288,2026-05-08,email,ordinary,,weekly_stock,south,all twelve,Rosa Delgado,"Friday stock count of the south warehouse, every product",,,
-DOC-289,2025-07-18,email,ordinary,,,all,-,Kim Sato,Spam mails that pretend to come from the bank,,,
+DOC-289,2025-07-18,email,ordinary,,,all,-,Kim Sato,Spam mails that pretend to come from the bank,,,yes
 DOC-290,2026-05-25,news,ordinary,,,east,-,-,Milburn station gets new benches,,,
 DOC-291,2026-04-22,minutes,similar,2,,all,-,Helen Marsh; Joanne Reed; Lena Ortiz,Pricing meeting: one price for all four zones stays the rule this year,"Five months later, a rule and no change",,
 DOC-292,2026-04-15,minutes,similar,10,,east,-,Nadia Brooks; Theo Lang,"East warehouse round: first aid box, lamps, lockers","Same zone and month, routine",,
@@ -316,7 +316,7 @@ DOC-374,2025-10-08,minutes,similar,5,,all,-,Marcus Bell; Priya Nair; Joanne Reed
 DOC-375,2025-12-08,email,ordinary,,,all,-,Elaine Porter,Farewell for Bill: collection and card,,,
 DOC-376,2025-05-02,email,ordinary,,weekly_stock,east,all twelve,Nadia Brooks,"Friday stock count of the east warehouse, every product",,,
 DOC-377,2025-02-05,email,similar,7,,all,D-050,Claire Dubois; Dan Whitcomb,The D-050 cord will be ten centimetres longer from March,"Same product five months earlier, a detail",,
-DOC-378,2025-07-22,complaint,similar,5,,south,E-402,Bexley Kitchens,One dented E-402; the carrier brought another at its own expense,"One unit, five months earlier",,
+DOC-378,2025-07-22,complaint,similar,5,,south,E-402,Bexley Kitchens,One dented E-402; the carrier brought another at its own expense,"One unit, five months earlier",yes,
 DOC-379,2025-01-23,complaint,ordinary,,,west,C-301,Harbor Light Home,One C-301 delivered to the neighbour,,,
 DOC-380,2026-05-22,email,ordinary,,weekly_stock,west,all twelve,Omar Pruitt,"Friday stock count of the west warehouse, every product",,,
 DOC-381,2026-01-09,email,similar,6,,north,-,Walt Jensen; Theo Lang,The heating in the north warehouse canteen was serviced,"Same zone and month, no effect on work",,
@@ -362,7 +362,7 @@ DOC-420,2026-01-09,email,ordinary,,weekly_stock,west,all twelve,Omar Pruitt,"Fri
 DOC-421,2026-04-01,news,ordinary,,,all,-,-,Trade paper: fair moves to a larger hall,,,
 DOC-422,2025-06-02,email,ordinary,,,all,-,Elaine Porter,Summer party: who brings what,,,
 DOC-423,2026-02-05,email,ordinary,,monthly_returns,all,-,Paula Finch,Units returned per zone in 2026-01,,,
-DOC-424,2025-08-05,email,ordinary,,,north,-,Lakeshore Living; Rob Keane,Customer asks for a barbecue recommendation,,,
+DOC-424,2025-08-05,email,ordinary,,,north,-,Lakeshore Living; Rob Keane,Customer asks for a barbecue recommendation,,,yes
 DOC-425,2025-02-25,news,ordinary,,,west,-,-,Larkspur library reopens after works,,,
 DOC-426,2025-04-29,news,similar,8,,all,-,-,Magazine column on cooking for a family with an air fryer,"A year earlier, general reading",,yes
 DOC-427,2025-12-17,email,similar,2,,south,B-125,Gulfside Supply; Rob Keane,Customer asks for the B-125 shelf cards in larger print,"Another toaster, after the drop, about shelf cards",,
