@@ -71,3 +71,36 @@ sentence-transformers, and k = 60 is the value of the paper that introduced RRF.
 The agent wrote these queries while it was reading BM25 results, and its tool told it to use
 keywords. With another search it would have read other documents and written other queries. The
 test says what each variant returns for these queries, not how many cases the agent would solve.
+
+## Results
+
+134 searches in 24 runs. BM25 repeats every saved search exactly, and 10 of the 24 runs lack a key
+document, so a variant needs 5 wins.
+
+| Variant | Runs with both | Wins | Losses | Rule | Median per search |
+| --- | --- | --- | --- | --- | --- |
+| a. BM25 | 14 | | | | 0.1 ms |
+| b. BM25, no templates | 14 | 1 (4/2) | 1 (8/2) | fails | 0.1 ms |
+| c. Embeddings | 13 | 1 (4/2) | 2 (3/2, 3/3) | fails | 22 ms |
+| d. Hybrid | 16 | 2 (4/2, 5/2) | 0 | fails | 22 ms |
+| e. Hybrid, reranked | 17 | 3 (2/3, 4/2, 5/2) | 0 | fails | 487 ms |
+| f. BM25, reranked | 16 | 3 (2/3, 4/2, 5/2) | 1 (5/3) | fails | 462 ms |
+
+Runs are written as case/seed. **Decision: stop before writing cases.** With the first try of the
+cut runs the outcome is the same: 12 runs lack a document, 6 wins are needed and the best variant,
+e, gets 5. Positions and rankings are in `runs/stage-2b/replay.json`.
+
+## The `/////` failure, checked apart
+
+In stage 2 Ollama 0.40.21 aborted every try of case 5 with "token repeat limit reached". On
+2026-12-29, after a restart of the machine, it could not be reproduced:
+
+- The last saved turn of case 5, sent again for the three seeds: all answered.
+- Three failed conversations sent again turn by turn, to rebuild the cache: all answered.
+- Case 5 in full, seeds 1 to 3, right after loading the model (`case-5-fresh-load.jsonl`) and again
+  without reloading it (`case-5-same-load.jsonl`): the six runs ended. Seeds 1 and 2 were solved and
+  seed 3 gave the wrong code, both times.
+
+The cause is unknown. Flash attention, `num_batch` and fewer GPU layers were not tried, because
+without a failure there is nothing for them to fix. The settings and the split between GPU and
+memory were the same as when it failed. These runs do not replace any result of stage 2.
