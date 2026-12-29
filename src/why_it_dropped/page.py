@@ -115,7 +115,8 @@ def show_follow_ups(report: dict, docs: dict[str, Document], busy: bool) -> None
                     args=(turn["question"],),
                     disabled=busy,
                 )
-    question = st.chat_input("Ask about this investigation", disabled=busy)
+    # In a container, the box stays in its place. Otherwise the page would open at the bottom.
+    question = st.container().chat_input("Ask about this investigation", disabled=busy)
     if question and question.strip():
         st.chat_message("user").markdown(plain(question))
         with st.spinner("Reading the evidence..."):
@@ -210,7 +211,7 @@ def demo_page(docs: dict[str, Document]) -> None:
         "Off in the demo: the model has to read the evidence to answer them. Use the full version,"
         " with Ollama."
     )
-    st.chat_input("Ask about this investigation", disabled=True)
+    st.container().chat_input("Ask about this investigation", disabled=True)
 
 
 def main() -> None:
