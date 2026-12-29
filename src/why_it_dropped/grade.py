@@ -7,15 +7,31 @@ from why_it_dropped.agent import CODES
 MAX_CITATIONS = 3
 
 
+def _json_objects(text: str) -> list[dict] | None:
+    """Return every top-level JSON object in the text, or None if any brace is left over."""
+    decoder = json.JSONDecoder()
+    objects, position = [], 0
+    while (start := text.find("{", position)) != -1:
+        if "}" in text[position:start]:
+            return None
+        try:
+            found, position = decoder.raw_decode(text, start)
+        except ValueError:
+            return None
+        objects.append(found)
+    return None if "}" in text[position:] else objects
+
+
 def parse_answer(text: str | None) -> dict | None:
-    """Return the JSON object in the answer, or None if it is missing or malformed."""
-    if not text or "{" not in text:
+    """Return the JSON object in the answer, or None if it is missing or malformed.
+
+    A repeated object is accepted only if every copy holds exactly the same content.
+    """
+    objects = _json_objects(text or "")
+    if not objects or any(copy != objects[0] for copy in objects[1:]):
         return None
-    try:
-        answer = json.loads(text[text.index("{") : text.rindex("}") + 1])
-    except ValueError:
-        return None
-    if not isinstance(answer, dict) or answer.get("cause_code") not in CODES:
+    answer = objects[0]
+    if answer.get("cause_code") not in CODES:
         return None
     evidence = answer.setdefault("evidence", [])
     if not isinstance(evidence, list) or not all(isinstance(item, str) for item in evidence):

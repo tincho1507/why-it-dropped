@@ -1,10 +1,13 @@
 """The grader, checked with invented answers."""
 
 import json
+from pathlib import Path
 
 import pytest
 
 from why_it_dropped.grade import grade
+
+RUNS = Path(__file__).resolve().parents[1] / "runs"
 
 
 def run(answer, stop="answered"):
@@ -59,3 +62,49 @@ def test_a_limit_is_never_solved(cases):
 def test_json_inside_a_code_fence_is_accepted(cases):
     text = f'```json\n{{"cause_code": "{HOLD}", "evidence": ["DOC-037"]}}\n```'
     assert grade(cases[1], run(text))["solved"]
+
+
+def copies(*answers):
+    return run("\n\n".join(json.dumps(item) for item in answers))
+
+
+GOOD = {"cause_code": HOLD, "evidence": ["DOC-037"], "discarded": []}
+
+
+def test_identical_copies_count_as_one_answer(cases):
+    assert grade(cases[1], copies(GOOD, GOOD))["solved"]
+    reordered = (
+        f"{json.dumps(GOOD)}\nIn short:\n{json.dumps(dict(reversed(GOOD.items())), indent=2)}"
+    )
+    assert grade(cases[1], run(reordered))["solved"]
+
+
+@pytest.mark.parametrize(
+    "other",
+    [
+        {**GOOD, "cause_code": "competitor_offer"},
+        {**GOOD, "evidence": ["DOC-048"]},
+        {**GOOD, "discarded": [{"explanation": "a", "reason": "b"}]},
+        {"cause_code": HOLD},
+    ],
+)
+def test_copies_that_differ_are_invalid(cases, other):
+    assert grade(cases[1], copies(GOOD, other))["reason"] == "invalid_answer"
+    assert grade(cases[1], copies(GOOD, GOOD, other))["reason"] == "invalid_answer"
+
+
+@pytest.mark.parametrize("extra", [" }", " {", " {note}"])
+def test_leftover_braces_are_still_invalid(cases, extra):
+    assert grade(cases[1], run(json.dumps(GOOD) + extra))["reason"] == "invalid_answer"
+
+
+def test_published_stage_1_grades_do_not_change(cases):
+    """The 70 frozen runs get the same grade from the current grader."""
+    records = [
+        json.loads(line)
+        for path in sorted(RUNS.glob("20261228-*-seed*.jsonl"))
+        for line in path.read_text(encoding="utf-8").splitlines()
+    ]
+    assert len(records) == 70
+    for record in records:
+        assert grade(cases[record["case_id"]], record) == record["grade"]
