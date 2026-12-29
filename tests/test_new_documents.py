@@ -27,6 +27,16 @@ def figures():
     return json.loads((ANSWERS / "figures.json").read_text(encoding="utf-8"))
 
 
+@pytest.fixture(scope="module")
+def people():
+    with (ANSWERS / "people.csv").open(encoding="utf-8", newline="") as file:
+        return {row["name"]: row for row in csv.DictReader(file)}
+
+
+def works_on(person, day):
+    return (person["from"] or "2025-01-01") <= day <= (person["to"] or "2026-06-30")
+
+
 def number(text):
     return float(text.replace(",", ""))
 
@@ -76,3 +86,51 @@ def test_every_price_is_checked(new_docs, figures):
         for text in DECIMAL.findall(f"{doc.title} {doc.body}")
     }
     assert found <= checked
+
+
+def test_people_only_act_while_they_work_there(docs, calendar, people):
+    """Nobody writes, receives, attends or signs before joining or after leaving."""
+    acting = re.compile(
+        r"^>* ?(?:From|To|Present|On the call|Signed for [^:]+): (.*)$", re.MULTILINE
+    )
+    for doc in docs.values():
+        lines = " ; ".join(acting.findall(doc.body))
+        if doc.id in calendar:
+            lines += " ; " + calendar[doc.id]["people"]
+        for name, person in people.items():
+            first, last = name.split()
+            if name in lines or f"{first[0]}. {last}" in lines:
+                assert works_on(person, doc.date), (doc.id, name)
+
+
+def test_nobody_is_mentioned_before_joining(docs, people):
+    for name, person in people.items():
+        for doc in docs.values():
+            if person["from"] and doc.date < person["from"]:
+                assert not re.search(rf"\b{name.split()[0]}\b", doc.body), (doc.id, name)
+
+
+def test_calder_authors_are_in_the_register(new_docs, people):
+    author = re.compile(
+        r"^From: ([A-Z]\w+ [A-Z]\w+), (?:Finance|Sales|Pricing|Purchasing|Operations|Marketing|Web"
+        r" shop|Customer service|Staff office|IT desk|(?:\w+ )?[Ww]arehouse|Calder Supply)$",
+        re.MULTILINE,
+    )
+    for doc in new_docs.values():
+        assert set(author.findall(doc.body)) <= set(people), doc.id
+
+
+def test_south_handover_agrees_with_case_6(docs, people):
+    """DOC-057, a false lead of case 6, says Bill retired before Christmas after nineteen years."""
+    note = " ".join(docs["DOC-057"].body.split())
+    assert "Bill retired before Christmas after nineteen years" in note
+    assert "Rosa ran nights there for four years" in note
+    assert people["Bill Tasker"]["to"] == "2025-12-12"
+    assert docs["DOC-172"].date == "2025-12-12"
+    assert not people["Rosa Delgado"]["from"]
+
+
+def test_few_documents_dismiss_themselves_or_joke(calendar):
+    similar = [row for row in calendar.values() if row["group"] == "similar"]
+    assert sum(row["says_harmless"] == "yes" for row in similar) <= len(similar) / 3
+    assert sum(row["humour"] == "yes" for row in calendar.values()) <= len(calendar) / 10

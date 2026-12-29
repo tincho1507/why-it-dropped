@@ -1,6 +1,6 @@
 # Stage 2: five hundred documents, and how much better search could help
 
-Status: draft for stop 1. Proposals under "Ambiguities and proposed resolutions" need approval.
+Status: proposals approved at stop 1, with the additions noted below.
 
 ## Goal
 
@@ -74,6 +74,21 @@ margin. No shortages, delays, staffing trouble, price talk, rival offers or lost
 
 Template reports may cover these windows, since they only repeat figures that SQL already shows.
 
+### Style, added at stop 1
+
+- At most a third of the documents similar to a case may say that nothing came of it. The others are
+  ruled out only by date, zone, product or customer. `says_harmless` in the calendar marks them.
+- At most one document in ten jokes, and not always at the end. `humour` marks them.
+- Lengths and forms vary: two-line mails, threads, forwards, dry minutes, vague subjects, some
+  typing errors. Not every matter is closed.
+- `answers/people.csv` says from when until when each person works. A test checks that nobody
+  writes, attends or signs outside those dates. Bill Tasker leaves on 2025-12-12. That agrees with
+  DOC-057, a false lead of case 6: he retired before Christmas after nineteen years, and Rosa
+  Delgado, who ran nights there for four years, becomes shift lead on 2026-01-05. She covers in
+  between.
+
+These rules make the documents believable. They are not meant to make search fail.
+
 ### How they are written
 
 Claude writes them, not the model under test. Nobody runs the questions, the agent or any search
@@ -143,7 +158,7 @@ The published results of stage 1 do not change, and a test checks all 70 grades.
 run that failed on format (case 3, seed 3) stays invalid: its two copies agree on the code and
 the citations, but the wording of `discarded` differs.
 
-## Ambiguities and proposed resolutions
+## Ambiguities and approved resolutions
 
 1. **Condition 1 already holds with 60 documents.** 11 of 24 runs missed a key document, and the
    threshold is 8. So condition 1 cannot show by itself that growing the company made search
@@ -158,10 +173,12 @@ the citations, but the wording of `discarded` differs.
 4. **Stage 1 counted its failures differently.** It reported 4 search, 3 reasoning and 1 format.
    The rule above gives 7 search and 1 format, because the letter that settles case 7 never came up
    in those 3 runs. Proposal: compare both stages with the rule above, and quote the published
-   count once. The manual reading at the end is reported next to the automatic type.
+   count once. The manual reading of each failure is reported separately. In case 7, for instance,
+   there was also a clue in the results that the agent never opened.
 5. **The second system has an easier citation rule.** In cases 3, 4, 6 and 7 every document in hand
    is a key document, so citing anything passes. Its result is an upper bound that also includes
-   not having to discard noise. Proposal: accept it, say so, and also report the code alone.
+   not having to discard noise. Proposal: accept it, say so, and compare both systems by the code
+   alone as a separate figure. The decision uses the full rule.
 6. **"The same instructions" cannot be the whole prompt.** The agent's method tells it to search.
    Proposal: replace only that paragraph and keep the rest word for word.
 7. **Some stage 1 tests describe the whole collection.** They fix 60 documents and list every
