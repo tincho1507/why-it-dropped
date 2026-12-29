@@ -1,0 +1,48 @@
+[
+  {
+    "file": "20261229-020138-agent-seed1.jsonl",
+    "case_id": 1,
+    "label": "solved",
+    "wrong": null,
+    "cause": "Your sole A-200 supplier for the north, Brightwell Manufacturing (agreement BW-114), stopped delivering to the north warehouse because an undisputed invoice (20318) sat 47 days past due, and the supply agreement lets Brightwell suspend deliveries on written notice until the balance is settled. Harland Receivables put account 4471 on paused status on 2026-03-02 and withheld everything already staged for that week, including releases, not just future orders. The goods were ready and production was running normally, so nothing was late or short planned — deliveries were withheld, and north stock ran to zero from 2026-03-13, which is why north sales of A-200 fell. Tamsin's identical blender was not an option, since agreement TA-090 covers the south, east and west only and does not permit shipping those units to the north.",
+    "discarded": [
+      "Planned price increase or outdated price list in the north: A-200 list price stayed at 55 in all zones and average realized price in the north (~53.7) was flat across 2025-2026; no price change accompanied the March 2026 fall.",
+      "Stock planning error (too little/too late ordering): North stock held normally until early March, then hit 0 from 2026-03-13; the shortfall followed Brightwell's suspension notice, not an ordering shortfall — deliveries were withheld, not delayed.",
+      "Competitor offer or customer credit/terms change: No documents tie a competitor promotion or a Calder payment-terms change to north A-200 demand in March 2026; demand fell only when north stock ran out after deliveries were paused."
+    ]
+  },
+  {
+    "file": "20261229-030422-agent-seed3.jsonl",
+    "case_id": 4,
+    "label": "solved",
+    "wrong": null,
+    "cause": "The rise came from one production run of the C-310, marked LT-2507-3 under the base. Brandt Materials Testing found in all six valves they examined that the silicone was cured at too low a temperature, which makes it brittle after a few hot cycles, so the split starts inside the material and follows the mould line. The weakness was there before the parts were fitted, and no trace of impact or pressure was found, so any unit from that run will eventually fail the same way. That is why 19 of the 22 returns opened in the west showed a split lid valve while the other three were sound.",
+    "discarded": [
+      "Shipping damage on the leaning-pallet truck: Theo Lang could not tell by looking whether the valves arrived damaged or came that way, but lab report 88-214 found no trace of impact or pressure and instead confirmed silicone cured at too low a temperature, a manufacturing defect present before fitting.",
+      "Price change or demand shift: C-310 prices in the west were flat at 63.79 all year and sales volume stayed steady at about 250 per month, so there was no commercial change to explain returns rising only in August, alongside the defective batch."
+    ]
+  },
+  {
+    "file": "20261229-020138-agent-seed1.jsonl",
+    "case_id": 10,
+    "label": "insufficient evidence",
+    "wrong": null,
+    "cause": "The available data and documents do not establish any specific cause for the fall in A-200 sales in the east in April 2026. Every candidate explanation that was examined could be ruled out: the VoltHaus discount event was confined to northern stores, east on-hand stock was normal, and A-200 pricing did not change. What remains is an unexplained decline, with no supported cause identified.",
+    "discarded": [
+      "VoltHaus spring blender discounts (DOC-021): The promotion applied only to northern stores and was explicitly not extended to other regions; the drop is in the east, and the north showed no A-200 slump in April 2026.",
+      "Lost sales from running out of stock: East A-200 on-hand stock in April 2026 was normal at 93-132 units, and no stockout occurred.",
+      "Planned price increase / outdated price list: The A-200 list price stayed at 55 in all zones with no price-change rows, and the unit prices recorded in sales were unchanged."
+    ]
+  },
+  {
+    "file": "20261229-030422-agent-seed3.jsonl",
+    "case_id": 7,
+    "label": "wrong answer",
+    "wrong": "Wrong answer. The real cause is a single exceptional order: a hotel group bought through eight dealers in June, which made July look low. The agent never found the two documents that show it, DOC-024 and DOC-056.",
+    "cause": "Sales of the D-050 fell in July 2025 because Calder deliberately raised its price. The price moved from 24.00 to 25.50 in all zones effective July 1, following a further aluminium increase signalled by Lumen. At the higher price customers bought less, and some also bought ahead by filling their shelves in June while the old price still applied, so July volume dropped.",
+    "discarded": [
+      "Supplier delivery hold or stockout (e.g., Lumen dispute DOC-326): No stockout or delivery gap occurred; supply was fine and July/August volumes matched the pre-June baseline.",
+      "Defective batch or shipping damage causing returns: Returns for the D-050 were flat at roughly 26-36 units per month in July 2025, showing no defect-driven drop."
+    ]
+  }
+]

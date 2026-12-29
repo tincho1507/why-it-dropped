@@ -5,30 +5,21 @@ runs/, and the traces go to a Phoenix project of their own.
 """
 
 import argparse
-import json
-import re
 import sys
-import time
 from collections.abc import Sequence
-from functools import partial
+from itertools import count
 
 from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter
 from opentelemetry.sdk.trace import ReadableSpan
 from opentelemetry.sdk.trace.export import SpanExportResult
 
 from why_it_dropped import ollama, tracing
-from why_it_dropped.agent import CODES, MAX_TOOL_CALLS, Chat, run_agent
-from why_it_dropped.documents import Document, load_documents
-from why_it_dropped.grade import parse_answer
-from why_it_dropped.simulate import DB_PATH
-from why_it_dropped.tools import Tools
+from why_it_dropped.agent import MAX_TOOL_CALLS
+from why_it_dropped.documents import load_documents
+from why_it_dropped.investigation import NotReady, investigate, language_of
 
 PROJECT = "why-it-dropped-ask"
-WRITE_SECONDS = 120
 LINE_WIDTH = 110
-SPANISH = re.compile(
-    r"[¿¡ñáéíóú]|\b(por|que|cual|como|cuando|el|la|los|las|del|en|ventas|bajaron|cayeron)\b", re.I
-)
 LABELS = {
     "en": {
         "run_sql": "query",
@@ -57,79 +48,13 @@ LABELS = {
         "unknown": "no es un documento de la empresa",
     },
 }
-WRITER = """\
-You rewrite the conclusion of an investigation for the person who asked. Write in {language}. Use \
-only what the conclusion and the documents say, and do not add facts or change the cause. Do not \
-mention cause codes. Answer with only this JSON object:
-{{"cause": "<two to four plain sentences>", "discarded": ["<explanation>: <why it was ruled out>"]}}
-Keep one item in "discarded" for each discarded explanation, in the same order."""
 
 
-def language_of(question: str) -> str:
-    """Return "es" for a question in Spanish and "en" for any other."""
-    return "es" if SPANISH.search(question) else "en"
-
-
-class PrintingTools(Tools):
-    """The same tools, printing one line for each call."""
-
-    labels = LABELS["en"]
-    calls = 0
-
-    def call(self, name: str, arguments: dict) -> str:
-        """Print the call and run it."""
-        self.calls += 1
-        value = next(iter(arguments.values()), "") if isinstance(arguments, dict) else arguments
-        text = " ".join(str(value).split())
-        doc = self.documents.get(text.upper()) if name == "read_doc" else None
-        if doc:
-            text = f"{doc.id}, {doc.title}"
-        if len(text) > LINE_WIDTH:
-            text = text[: LINE_WIDTH - 3] + "..."
-        print(
-            f"{self.calls:>2}/{MAX_TOOL_CALLS} {self.labels.get(name, name):<9} {text}", flush=True
-        )
-        return super().call(name, arguments)
-
-
-def explain(
-    question: str, answer: dict, documents: dict[str, Document], chat: Chat
-) -> tuple[str, list[str]]:
-    """Put the agent's conclusion into words, in the language of the question.
-
-    This is one more model call, after the agent has finished. If it fails, the text is the meaning
-    of the cause code and the discarded explanations as the agent wrote them.
-    """
-    discarded = answer.get("discarded")
-    items = [item for item in discarded if item] if isinstance(discarded, list) else []
-    plain = [
-        f"{item.get('explanation', '')}: {item.get('reason', '')}"
-        if isinstance(item, dict)
-        else str(item)
-        for item in items
-    ]
-    cited = [documents[doc_id] for doc_id in answer["evidence"] if doc_id in documents]
-    material = {
-        "question": question,
-        "cause": CODES[answer["cause_code"]],
-        "discarded": plain,
-        "documents": [f"{doc.date} {doc.title}\n{doc.body}" for doc in cited],
-    }
-    language = "Spanish" if language_of(question) == "es" else "English"
-    messages = [
-        {"role": "system", "content": WRITER.format(language=language)},
-        {"role": "user", "content": json.dumps(material, ensure_ascii=False)},
-    ]
-    try:
-        reply, _ = chat(messages, [], time.monotonic() + WRITE_SECONDS)
-        text = reply["content"]
-        written = json.loads(text[text.index("{") : text.rindex("}") + 1])
-        cause, reasons = written["cause"], written["discarded"]
-        if isinstance(cause, str) and isinstance(reasons, list) and len(reasons) == len(plain):
-            return cause, [str(reason) for reason in reasons]
-    except (ollama.OllamaError, ollama.DeadlineReached, ollama.ContextFull, ValueError, KeyError):
-        pass
-    return CODES[answer["cause_code"]], plain
+def print_step(number: int, label: str, text: str) -> None:
+    """Print one call in one line."""
+    if len(text) > LINE_WIDTH:
+        text = text[: LINE_WIDTH - 3] + "..."
+    print(f"{number:>2}/{MAX_TOOL_CALLS} {label:<9} {text}", flush=True)
 
 
 class _KeepTraceId(OTLPSpanExporter):
@@ -178,33 +103,30 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=ollama.SEED)
     args = parser.parse_args()
     labels = LABELS[language_of(args.question)]
-    if not DB_PATH.exists():
-        sys.exit("The database is missing. Build it: uv run python -m why_it_dropped.simulate")
     documents = load_documents()
-    tools = PrintingTools(DB_PATH, documents)
-    tools.labels = labels
-    chat = partial(ollama.chat, seed=args.seed)
-    try:
-        ollama.load_model()
-    except ollama.OllamaError as error:
-        sys.exit(f"Ollama: {error}")
+    numbers = count(1)
 
-    run = run_agent(args.question, tools, chat)
-    answer = parse_answer(run["answer"]) if run["stop_reason"] == "answered" else None
+    def on_step(name: str, text: str) -> None:
+        print_step(next(numbers), labels.get(name, name), text)
+
+    try:
+        report = investigate(args.question, documents, on_step, args.seed)
+    except NotReady as error:
+        sys.exit(str(error))
+    answer = report["answer"]
     if answer is None:
-        print(f"\n{labels['no_answer']} ({run['stop_reason']}). {run['stop_detail']}".rstrip())
+        print(f"\n{labels['no_answer']}. {report['problem']}")
     else:
-        cause, discarded = explain(args.question, answer, documents, chat)
-        print(f"\n{labels['cause']}: {cause}\n\n{labels['evidence']}:")
+        print(f"\n{labels['cause']}: {report['cause']}\n\n{labels['evidence']}:")
         for doc_id in answer["evidence"]:
             doc = documents.get(doc_id)
             print(f"- {doc_id}, {f'{doc.title}, {doc.date}' if doc else labels['unknown']}")
         if not answer["evidence"]:
             print(f"- {labels['none']}")
         print(f"\n{labels['discarded']}:")
-        for line in discarded or [labels["none"]]:
+        for line in report["discarded"] or [labels["none"]]:
             print(f"- {line}")
-    link = send_trace(args.question, run, answer, args.seed)
+    link = send_trace(args.question, report["run"], answer, args.seed)
     print(f"\n{labels['trace']}: {link or labels['no_trace']}")
 
 

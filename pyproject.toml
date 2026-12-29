@@ -7,10 +7,13 @@ dependencies = [
     "openinference-semantic-conventions==0.1.48",
     "opentelemetry-exporter-otlp-proto-http==1.46.2",
     "opentelemetry-sdk==1.46.2",
+    "streamlit==1.69.0",
 ]
 
 [project.scripts]
+app = "why_it_dropped.launch:app"
 ask = "why_it_dropped.ask:main"
+demo = "why_it_dropped.launch:demo"
 
 [dependency-groups]
 dev = ["pytest", "ruff"]
