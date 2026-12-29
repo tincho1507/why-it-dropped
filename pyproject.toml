@@ -9,6 +9,9 @@ dependencies = [
     "opentelemetry-sdk==1.46.2",
 ]
 
+[project.scripts]
+ask = "why_it_dropped.ask:main"
+
 [dependency-groups]
 dev = ["pytest", "ruff"]
 
