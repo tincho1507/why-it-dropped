@@ -24,7 +24,7 @@ key, the limits, the prompt of the agent and its tools.
 
 The last row comes from `python -m why_it_dropped.measure` on the frozen runs. The 11 runs that
 missed a key document are: case 1 once, case 2 twice, case 5 three times, case 6 twice, case 7
-three times. Five of those 11 were still solved.
+three times. Four of those 11 were still solved.
 
 ## The 440 new documents
 
