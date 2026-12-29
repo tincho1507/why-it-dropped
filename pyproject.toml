@@ -2,6 +2,9 @@
 name = "why-it-dropped"
 version = "0.1.0"
 description = "An agent that investigates why something happened to a simulated company"
+license = "MIT"
+license-files = ["LICENSE"]
+readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "openinference-semantic-conventions==0.1.48",
