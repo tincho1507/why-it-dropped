@@ -101,4 +101,4 @@ adopted. That rule was written before running them.
 - [runs/](runs/): every recorded run, with its messages, tool calls, tokens and time.
 - [answers/](answers/): the cases and the answer key. The agent cannot read this folder.
 
-`uv run pytest` runs the tests, which need no model. Code under the [MIT license](LICENSE).
+`uv run pytest` runs the tests, which need no model.
