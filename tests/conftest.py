@@ -30,6 +30,17 @@ def docs():
 
 
 @pytest.fixture(scope="session")
+def stage_1_docs(docs):
+    """The 60 frozen documents. Checks that list every match in the collection use only these."""
+    return {doc_id: doc for doc_id, doc in docs.items() if doc_id <= "DOC-060"}
+
+
+@pytest.fixture(scope="session")
+def new_docs(docs):
+    return {doc_id: doc for doc_id, doc in docs.items() if doc_id > "DOC-060"}
+
+
+@pytest.fixture(scope="session")
 def cases():
     data = json.loads((ROOT / "answers" / "cases.json").read_text())
     return {case["id"]: case for case in data["cases"]}

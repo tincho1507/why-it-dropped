@@ -28,9 +28,9 @@ def words(text):
     return set(re.findall(r"[a-z0-9]+(?:-[0-9]+)?", text.lower()))
 
 
-def test_sixty_well_formed_documents(docs):
-    assert sorted(docs) == [f"DOC-{n:03}" for n in range(1, 61)]
-    for doc in docs.values():
+def test_sixty_well_formed_documents(stage_1_docs):
+    assert sorted(stage_1_docs) == [f"DOC-{n:03}" for n in range(1, 61)]
+    for doc in stage_1_docs.values():
         assert len(doc.body.split()) <= 250
         assert doc.type in TYPES
         assert "2025-01-01" <= doc.date <= "2026-06-30"
@@ -210,9 +210,11 @@ def walkthroughs():
 
 
 @pytest.mark.parametrize("case_id", REWORKED)
-def test_walkthrough_reaches_both_key_documents(db_path, docs, cases, walkthroughs, case_id):
+def test_walkthrough_reaches_both_key_documents(
+    db_path, stage_1_docs, cases, walkthroughs, case_id
+):
     """Replays the expected path with the real tools and no model."""
-    tools = Tools(db_path, docs)
+    tools = Tools(db_path, stage_1_docs)
     steps = walkthroughs[str(case_id)]
     assert len(steps) <= 10
     found, read, seen = set(), set(), cases[case_id]["question"]
@@ -250,25 +252,25 @@ def test_case_5_documents_rule_out_reshipments(docs):
     assert "113 were unopened holiday stock" in review
 
 
-def test_case_10_no_document_suggests_a_cause_for_the_east(docs):
+def test_case_10_no_document_suggests_a_cause_for_the_east(stage_1_docs):
     """Every spring 2026 document that mentions the A-200 or the east is a known, harmless one."""
     pattern = re.compile(r"\beast\b|\ba-200s?\b|blender|eastbrook|ashby|milburn|sayer|dunmore")
     found = {
         d.id
-        for d in docs.values()
+        for d in stage_1_docs.values()
         if d.date >= "2026-02-01" and pattern.search(f"{d.title} {d.body}".lower())
     }
     # Promotion (north), audit sticker, Tamsin confirmation, sourcing note, and two mails that
     # talk about the north only.
     assert found == {"DOC-021", "DOC-044", "DOC-049", "DOC-006", "DOC-014", "DOC-012"}
-    assert "hasn't missed one this year" in " ".join(docs["DOC-006"].body.split())
+    assert "hasn't missed one this year" in " ".join(stage_1_docs["DOC-006"].body.split())
 
 
-def test_case_9_only_the_guess_mentions_it(docs):
+def test_case_9_only_the_guess_mentions_it(stage_1_docs):
     pattern = re.compile(r"f-015|\birons?\b|steamer")
     found = {
         d.id
-        for d in docs.values()
+        for d in stage_1_docs.values()
         if "2025-08-15" <= d.date <= "2025-12-31" and pattern.search(f"{d.title} {d.body}".lower())
     }
     assert found == {"DOC-025", "DOC-047"}
