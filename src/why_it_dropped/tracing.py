@@ -132,14 +132,11 @@ def _build(tracer: Tracer, record: dict) -> Span:
         calls = {}
         for call in record["tool_calls"]:
             calls.setdefault(call["turn"], []).append(call)
-        # The conversation starts with the system and user messages, then alternates one reply
-        # with the results of its tool calls.
-        sent = 2
-        for index in range(len(record["turns"])):
+        replies = [i for i, item in enumerate(record["messages"]) if item["role"] == "assistant"]
+        for index, sent in enumerate(replies):
             _model_span(tracer, record, index, sent, at)
             for call in calls.get(index, []):
                 _tool_span(tracer, call, at)
-            sent += 1 + len(calls.get(index, []))
     root.set_status(Status(StatusCode.OK if grade["solved"] else StatusCode.ERROR))
     root.end(at(record["seconds"]))
     return root

@@ -9,7 +9,7 @@ from collections.abc import Callable, Sequence
 from pathlib import Path
 
 from why_it_dropped import ollama
-from why_it_dropped.tools import DOCUMENT_TOOLS, SQL_TOOL, Tools
+from why_it_dropped.tools import DOCUMENT_TOOLS, EXPLANATIONS_TOOL, SQL_TOOL, Tools
 
 MAX_TOOL_CALLS = 15
 MAX_SECONDS = 360
@@ -29,6 +29,23 @@ Work like this:
 3. Discard explanations that do not match the dates, the zone or the product.
 4. Follow references to other documents.
 5. Answer.
+
+Limits: {MAX_TOOL_CALLS} tool calls and {MAX_SECONDS // 60} minutes. Asking for one more call than \
+that ends the case with no answer."""
+
+DECOMPOSED_METHOD = f"""\
+You have a SQLite database and a set of internal documents. The database shows what happened; the \
+documents may explain why.
+
+Work like this:
+1. Confirm with SQL what changed, where and when.
+2. Call search_explanations once, before any other use of the documents. Write five different \
+explanations that could account for what you saw and, for each one, a search query in the words \
+that someone at the company would use to tell it. The five searches count as 5 tool calls.
+3. Search the documents for explanations.
+4. Discard explanations that do not match the dates, the zone or the product.
+5. Follow references to other documents.
+6. Answer.
 
 Limits: {MAX_TOOL_CALLS} tool calls and {MAX_SECONDS // 60} minutes. Asking for one more call than \
 that ends the case with no answer."""
@@ -77,12 +94,28 @@ Finish with only this JSON object and no other text:
 {"cause_code": "<code>", "evidence": ["<document id>"], \
 "discarded": [{"explanation": "<short text>", "reason": "<short text>"}]}"""
 
+EXPLANATIONS = EXPLANATIONS_TOOL["function"]["name"]
+
 Chat = Callable[[list[dict], list[dict], float], tuple[dict, dict]]
 
 
 def _prompt(*parts: str) -> str:
     codes = "\n".join(f"- {code}: {meaning}" for code, meaning in CODES.items())
     return "\n\n".join([*parts, f"Cause codes:\n{codes}", ANSWER_FORMAT])
+
+
+def _too_early(name: str, allowed: set[str], calls: list[dict]) -> str | None:
+    """Keep the order of the version with explanations. Without that tool, nothing is refused."""
+    if EXPLANATIONS not in allowed or name == "run_sql":
+        return None
+    explained = any("explanation" in call["arguments"] for call in calls)
+    if name == EXPLANATIONS:
+        if explained:
+            return "Refused: search_explanations works only once."
+        if not any(call["tool"] == "run_sql" for call in calls):
+            return "Refused: confirm with SQL what changed first."
+        return None
+    return None if explained else "Refused: call search_explanations first."
 
 
 def _converse(
@@ -130,17 +163,31 @@ def _converse(
                 break
             name, arguments = request["function"]["name"], request["function"]["arguments"]
             called = time.monotonic() - start
-            result = tools.call(name, arguments) if name in allowed else f"Unknown tool: {name}"
-            calls.append(
+            searches: list[tuple[dict, str]] = []
+            if name not in allowed:
+                result = f"Unknown tool: {name}"
+            elif refusal := _too_early(name, allowed, calls):
+                result = refusal
+            elif name == EXPLANATIONS:
+                searches, result = tools.search_explanations(arguments)
+            else:
+                result = tools.call(name, arguments)
+            if len(calls) + len(searches) > MAX_TOOL_CALLS:
+                stop = "tool_limit"
+                break
+            # The searches made for the explanations are recorded, and counted, one by one.
+            made = [("search_docs", *search) for search in searches] or [(name, arguments, result)]
+            calls += [
                 {
-                    "tool": name,
-                    "arguments": arguments,
-                    "result": result,
+                    "tool": tool,
+                    "arguments": given,
+                    "result": text,
                     "turn": len(turns) - 1,
                     "start_seconds": round(called, 3),
                     "end_seconds": round(time.monotonic() - start, 3),
                 }
-            )
+                for tool, given, text in made
+            ]
             counter = f"[tool call {len(calls)} of {MAX_TOOL_CALLS}]"
             messages.append(
                 {"role": "tool", "tool_name": name, "content": f"{result}\n\n{counter}"}
@@ -164,6 +211,13 @@ def run_agent(question: str, tools: Tools, chat: Chat = ollama.chat) -> dict[str
     """Investigate with SQL and documents."""
     system = _prompt(COMPANY, AGENT_METHOD, f"Database schema:\n{tools.schema}", FULL_RULES)
     return _converse(system, question, [SQL_TOOL, *DOCUMENT_TOOLS], tools, chat)
+
+
+def run_decomposed(question: str, tools: Tools, chat: Chat = ollama.chat) -> dict[str, object]:
+    """Investigate with SQL and documents, starting the search from five explanations."""
+    system = _prompt(COMPANY, DECOMPOSED_METHOD, f"Database schema:\n{tools.schema}", FULL_RULES)
+    specs = [SQL_TOOL, EXPLANATIONS_TOOL, *DOCUMENT_TOOLS]
+    return _converse(system, question, specs, tools, chat)
 
 
 def run_in_hand(

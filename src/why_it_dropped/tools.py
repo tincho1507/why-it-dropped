@@ -1,5 +1,6 @@
-"""The three tools the agent can use. None of them takes a file path."""
+"""The tools the agent can use. None of them takes a file path."""
 
+import json
 import re
 import sqlite3
 import time
@@ -10,6 +11,7 @@ from why_it_dropped.documents import Document
 
 MAX_ROWS = 50
 MAX_RESULTS = 5
+EXPLANATION_COUNT = 5
 EXCERPT_WORDS = 40
 QUERY_SECONDS = 10
 
@@ -94,6 +96,37 @@ class Tools:
             results.append(f"{doc.id} | {doc.date} | {doc.type} | {doc.title}\n  {text}")
         return "\n".join(results) or "No documents match."
 
+    def search_explanations(self, arguments: dict) -> tuple[list[tuple[dict, str]], str]:
+        """Run one search for each of five explanations.
+
+        Return the arguments and result of every search, and the text for the model, where each
+        document appears once. Without five different explanations and queries nothing is searched.
+        """
+        given = arguments.get("explanations")
+        try:
+            given = json.loads(given) if isinstance(given, str) else given
+            pairs = [(item["explanation"].strip(), item["query"].strip()) for item in given]
+        except (ValueError, TypeError, KeyError, AttributeError):
+            pairs = []
+        different = all(
+            len({text.lower() for text in side}) == len(pairs) for side in zip(*pairs, strict=True)
+        )
+        if len(pairs) != EXPLANATION_COUNT or not different or not all(all(p) for p in pairs):
+            return [], (
+                f"Bad arguments: give {EXPLANATION_COUNT} different explanations,"
+                " each with its own query."
+            )
+        searches, parts, seen = [], [], set()
+        for number, (explanation, query) in enumerate(pairs, start=1):
+            result = self.search_docs(query)
+            searches.append(({"query": query, "explanation": explanation}, result))
+            entries = re.split(r"\n(?=DOC-\d+ \| )", result)
+            new = [entry for entry in entries if entry.split(" | ")[0] not in seen]
+            seen |= {entry.split(" | ")[0] for entry in entries}
+            text = "\n".join(new) or "No documents that are not listed above."
+            parts.append(f"{number}. {explanation}\nQuery: {query}\n{text}")
+        return searches, "\n\n".join(parts)
+
     def read_doc(self, id: str) -> str:
         """Return one full document."""
         doc = self.documents.get(id.strip().upper())
@@ -147,3 +180,37 @@ DOCUMENT_TOOLS = [
     ),
     _schema("read_doc", "Return one full document.", "id", "Document id, such as DOC-000"),
 ]
+EXPLANATIONS_TOOL = {
+    "type": "function",
+    "function": {
+        "name": "search_explanations",
+        "description": "Search the internal documents for five different explanations at once."
+        " Returns the results of each search, without repeated documents."
+        f" Works once and counts as {EXPLANATION_COUNT} tool calls.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "explanations": {
+                    "type": "array",
+                    "minItems": EXPLANATION_COUNT,
+                    "maxItems": EXPLANATION_COUNT,
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "explanation": {
+                                "type": "string",
+                                "description": "What may have happened",
+                            },
+                            "query": {
+                                "type": "string",
+                                "description": "Words someone at the company would use to tell it",
+                            },
+                        },
+                        "required": ["explanation", "query"],
+                    },
+                }
+            },
+            "required": ["explanations"],
+        },
+    },
+}

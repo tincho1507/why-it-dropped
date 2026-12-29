@@ -1,0 +1,9 @@
+{
+ "queries": 146,
+ "with_another_order_or_documents": 34,
+ "with_other_documents": 15,
+ "stage_2b_runs_with_both_key_documents": {
+  "gpu": 16,
+  "cpu": 16
+ }
+}

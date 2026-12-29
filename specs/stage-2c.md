@@ -61,6 +61,12 @@ checked:
 2. The first 5 results are compared with those saved in stage 2B, which came from the GPU. The
    differences are reported.
 
+**Outcome, before any run.** The speed of Qwen4 changes by -2.3% reading and +0.3% writing, and a
+query takes 0.05 s (`runs/stage-2c/speed.json`). The CPU rounds differently from the GPU: 15 of the
+146 saved queries return some other document (`runs/stage-2c/cpu-results.json`). With the GPU none
+does. Other precisions and document vectors made on the GPU were also compared, only by how many
+queries match the saved ones: from 12 to 18 differ. The defaults of the library stay.
+
 ## Runs
 
 1. Everything is frozen in one commit.

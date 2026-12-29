@@ -80,7 +80,8 @@ def chat(
             for line in response:
                 chunk = json.loads(line)
                 if "error" in chunk:
-                    raise OllamaError(chunk["error"])
+                    text = reply["content"] or reply["thinking"]
+                    raise OllamaError(f"{chunk['error']} | end of the output: {text[-80:]!r}")
                 message = chunk.get("message", {})
                 reply["content"] += message.get("content") or ""
                 reply["thinking"] += message.get("thinking") or ""

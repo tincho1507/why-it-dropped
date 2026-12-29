@@ -1,0 +1,18 @@
+{
+ "embeddings": {
+  "indexing_seconds": 67.99,
+  "device": "cpu",
+  "dtype": "torch.bfloat16"
+ },
+ "seconds_per_query": 0.05368812826660966,
+ "read": {
+  "tokens_per_second_without": 593.7,
+  "tokens_per_second_with": 580.3,
+  "change_percent": -2.3
+ },
+ "write": {
+  "tokens_per_second_without": 36.2,
+  "tokens_per_second_with": 36.3,
+  "change_percent": 0.3
+ }
+}

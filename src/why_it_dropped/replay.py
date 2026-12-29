@@ -45,6 +45,11 @@ def agent_runs(paths: Iterable[Path], broken_try: int = -1) -> list[dict]:
     return chosen
 
 
+def full_text(document: Document) -> str:
+    """Return what the models read of a document, which is also what BM25 indexes."""
+    return f"{document.title}\n\n{document.body}"
+
+
 def saved_queries(run: dict) -> list[str]:
     """Return the search_docs queries of a run, in order."""
     return [c["arguments"]["query"] for c in run["tool_calls"] if c["tool"] == "search_docs"]
@@ -72,6 +77,31 @@ def bm25(documents: Iterable[Document]) -> Search:
         return [row[0] for row in rows]
 
     return search
+
+
+def embedding_search(
+    documents: dict[str, Document], device: str | None = None
+) -> tuple[Search, dict[str, object]]:
+    """Return the search by embeddings, with the first 50 results, and where and how it runs."""
+    # Imported here because the library is optional and slow to load.
+    from sentence_transformers import SentenceTransformer
+
+    ids = sorted(documents)
+    embedder = SentenceTransformer(EMBEDDER[0], revision=EMBEDDER[1], device=device)
+    start = time.perf_counter()
+    vectors = embedder.encode([full_text(documents[doc_id]) for doc_id in ids])
+    info = {
+        "indexing_seconds": round(time.perf_counter() - start, 2),
+        "device": str(embedder.device),
+        "dtype": str(embedder.dtype),
+    }
+
+    def search(query: str) -> list[str]:
+        scores = embedder.similarity(embedder.encode([query], prompt_name="query"), vectors)[0]
+        order = sorted(zip(scores.tolist(), ids, strict=True), key=lambda pair: (-pair[0], pair[1]))
+        return [doc_id for _, doc_id in order[:CANDIDATES]]
+
+    return search, info
 
 
 def rrf(rankings: Iterable[Sequence[str]], k: int = RRF_K) -> list[str]:
@@ -109,21 +139,12 @@ def _variants(
     documents: dict[str, Document], templates: set[str]
 ) -> tuple[dict[str, Search], dict]:
     """Load the models, index the documents and return the six searches."""
-    # Imported here because these libraries are optional and slow to load.
-    from sentence_transformers import CrossEncoder, SentenceTransformer
+    # Imported here because the library is optional and slow to load.
+    from sentence_transformers import CrossEncoder
 
-    texts = {doc.id: f"{doc.title}\n\n{doc.body}" for doc in documents.values()}
-    ids = sorted(texts)
-    embedder = SentenceTransformer(EMBEDDER[0], revision=EMBEDDER[1])
+    texts = {doc.id: full_text(doc) for doc in documents.values()}
+    embeddings, embedder = embedding_search(documents)
     reranker = CrossEncoder(RERANKER[0], revision=RERANKER[1])
-    start = time.perf_counter()
-    vectors = embedder.encode([texts[doc_id] for doc_id in ids])
-    indexing = time.perf_counter() - start
-
-    def embeddings(query: str) -> list[str]:
-        scores = embedder.similarity(embedder.encode([query], prompt_name="query"), vectors)[0]
-        order = sorted(zip(scores.tolist(), ids, strict=True), key=lambda pair: (-pair[0], pair[1]))
-        return [doc_id for _, doc_id in order[:CANDIDATES]]
 
     def rerank(query: str, candidates: list[str]) -> list[str]:
         if not candidates:
@@ -139,8 +160,7 @@ def _variants(
         return rrf([full(query), embeddings(query)])
 
     info = {
-        "indexing_seconds": round(indexing, 2),
-        "embedder": {"device": str(embedder.device), "dtype": str(embedder.dtype)},
+        "embedder": embedder,
         "reranker": {"device": str(reranker.device), "dtype": str(reranker.dtype)},
     }
     return {
