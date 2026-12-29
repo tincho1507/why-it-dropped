@@ -35,7 +35,9 @@ three times. Five of those 11 were still solved.
 
 - Ids `DOC-061` to `DOC-500`, in no order that reveals the group, the case or the date.
 - Same format as stage 1: English, at most 250 words, the same six types.
-- Up to 100 come from templates, filled in from the database. The rest are written one by one.
+- 100 come from templates, filled in from the database: 64 Friday stock counts (weeks and zones
+  taken in a fixed rotation), 18 monthly totals of units delivered per zone and 18 of units
+  returned per zone. The other 340 are written one by one.
 - `answers/calendar.csv` lists every planned document before it is written: id, date, type, group,
   case, template, zone, product, people, fact, and how it differs from its case. It lives in
   `answers/` because it names the cases, and no tool of the agent can reach that folder.
