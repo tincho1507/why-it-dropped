@@ -3,13 +3,13 @@ DOC-061,2026-01-16,minutes,similar,6,,south,-,Rosa Delgado; Theo Lang,"South war
 DOC-062,2026-02-12,email,similar,6,,north,-,Granby General Store; Rob Keane,Customer would like its weekly delivery on Tuesdays,"Same zone after the event, about the weekday",,
 DOC-063,2026-02-12,email,ordinary,,,all,-,Elaine Porter,Cake for the certificate,,,
 DOC-064,2026-05-05,email,ordinary,,,all,-,Kim Sato,New web address for the time sheets,,,
-DOC-065,2025-09-24,complaint,similar,8,,south,E-420,Magnolia Home,Loose handle on one E-420 basket; screw tightened,"Same product eight months earlier, one unit",,
+DOC-065,2025-09-24,complaint,similar,8,,south,E-420,Magnolia Home,Loose handle on one E-420 basket; screw tightened,"Same product eight months earlier, one unit",yes,
 DOC-066,2026-01-30,email,ordinary,,,all,-,Kim Sato,Search in the web shop now understands codes without the dash,,,
 DOC-067,2025-03-04,email,similar,9,,west,F-015,Vista Appliances; Rob Keane,Customer asks for a demonstration F-015,Same product and zone seven months earlier,,
 DOC-068,2025-07-24,email,ordinary,,,south,-,Bill Tasker; Theo Lang,The south warehouse gate squeaks,,,
 DOC-069,2025-09-26,email,ordinary,,weekly_stock,west,all twelve,Omar Pruitt,"Friday stock count of the west warehouse, every product",,,
 DOC-070,2026-06-05,email,ordinary,,,north,-,Pinehurst Home Center; Rob Keane,Customer invites the team to its summer evening,,,
-DOC-071,2025-11-07,complaint,ordinary,,,east,D-075,Whitlock Appliances,Customer name misspelt on the note,,,
+DOC-071,2025-11-07,complaint,ordinary,,,east,D-075,Whitlock Appliances,Customer name misspelt on the note,,,yes
 DOC-072,2026-03-11,email,similar,1,,north,A-210,Walt Jensen; Theo Lang,New carton labels on the A-210 scan well,"Same zone and month, another product, nothing missing",,
 DOC-073,2026-03-06,email,ordinary,,,all,-,Imani Cole,Spring newsletter: shop dogs,,,
 DOC-074,2025-09-05,email,ordinary,,monthly_returns,all,-,Paula Finch,Units returned per zone in 2025-08,,,
@@ -153,7 +153,7 @@ DOC-211,2026-05-29,email,ordinary,,,all,-,Priya Nair,The new vans arrive on Mond
 DOC-212,2025-10-22,minutes,similar,7,,all,D-075,Joanne Reed; Lena Ortiz,Kettle range review: the D-075 stays at 47.00,"Another kettle, three months later, no change",,
 DOC-213,2025-03-31,email,ordinary,,,all,-,Imani Cole; Lena Ortiz,Spring newsletter: call for photographs,,,
 DOC-214,2025-11-05,email,ordinary,,monthly_returns,all,-,Paula Finch,Units returned per zone in 2025-10,,,
-DOC-215,2025-11-26,complaint,similar,4,,north,C-310,Hollis Home,The clock of one C-310 lost time; it had been plugged into a timer socket,"Another zone, three months later, no fault found",,
+DOC-215,2025-11-26,complaint,similar,4,,north,C-310,Hollis Home,The clock of one C-310 lost time; it had been plugged into a timer socket,"Another zone, three months later, no fault found",yes,yes
 DOC-216,2025-08-13,complaint,similar,10,,east,A-200,Penrose Living,Jar lid of one A-200 hard to open; new seal posted,"Same product and zone eight months earlier, one unit",,
 DOC-217,2025-06-04,email,similar,5,,all,-,Peter Voss; Priya Nair,Overland Freight names a new contact for questions about pickups,"Same carrier six months earlier, no terms",,
 DOC-218,2026-05-22,email,ordinary,,,south,-,Bexley Kitchens; Rob Keane,Customer refits its kitchen corner,,,
@@ -266,10 +266,10 @@ DOC-324,2025-09-19,email,ordinary,,,north,-,Hollis Home; Tess Albrecht,Customer 
 DOC-325,2025-05-30,email,ordinary,,weekly_stock,south,all twelve,Bill Tasker,"Friday stock count of the south warehouse, every product",,,
 DOC-326,2025-03-13,contract,similar,7,,all,D-050; D-075,Claire Dubois; Dan Whitcomb,"Supply agreement LD-083, Lumen Domestic","Four months earlier, general terms",,
 DOC-327,2025-12-12,email,ordinary,,weekly_stock,north,all twelve,Walt Jensen,"Friday stock count of the north warehouse, every product",,,
-DOC-328,2025-10-24,email,similar,9,,west,C-301,Rob Keane; Sierra Household,Visit to Santa Corva: a window display with the C-301,"Same zone and month, another product, a normal visit",,
+DOC-328,2025-10-24,email,similar,9,,west,C-301,Rob Keane; Sierra Household,Visit to Santa Corva: a window display with the C-301,"Same zone and month, another product, a normal visit",,yes
 DOC-329,2026-05-07,contract,ordinary,,,all,-,Elaine Porter,Canteen lunches on Tuesdays,,,
 DOC-330,2026-06-29,email,ordinary,,,all,-,Marcus Bell,Half-year closing: what finance needs,,,
-DOC-331,2025-10-28,email,ordinary,,,all,-,Kim Sato,Clocks change on Sunday: nothing to do,,,
+DOC-331,2025-10-28,email,ordinary,,,all,-,Kim Sato,Clocks change on Sunday: nothing to do,,,yes
 DOC-332,2025-01-30,news,ordinary,,,all,-,-,Trade paper: small appliance fair announces its dates,,,
 DOC-333,2025-04-16,complaint,similar,6,,north,-,Lakeshore Living,The driver came during lunch and waited; delivery window noted,"Same zone nine months earlier, twenty minutes",,
 DOC-334,2026-05-15,email,ordinary,,weekly_stock,east,all twelve,Nadia Brooks,"Friday stock count of the east warehouse, every product",,,
@@ -312,7 +312,7 @@ DOC-370,2025-07-15,email,ordinary,,,north,-,Redfern Trading; Tess Albrecht,Custo
 DOC-371,2026-05-05,email,ordinary,,monthly_returns,all,-,Paula Finch,Units returned per zone in 2026-04,,,
 DOC-372,2025-07-29,complaint,ordinary,,,east,D-075,Ashby & Crane,Customer moved offices; driver went to the right place,,,
 DOC-373,2026-04-08,minutes,ordinary,,,all,-,Priya Nair; Theo Lang; Imogen Fry,"Quarterly claims review, January to March",,,
-DOC-374,2025-10-08,minutes,similar,5,,all,-,Marcus Bell; Priya Nair; Joanne Reed,"Monthly figures for September 2025, shipping by zone","Three months earlier, normal month",,
+DOC-374,2025-10-08,minutes,similar,5,,all,-,Marcus Bell; Priya Nair; Joanne Reed,"Monthly figures for September 2025, shipping by zone","Three months earlier, normal month",,yes
 DOC-375,2025-12-08,email,ordinary,,,all,-,Elaine Porter,Farewell for Bill: collection and card,,,
 DOC-376,2025-05-02,email,ordinary,,weekly_stock,east,all twelve,Nadia Brooks,"Friday stock count of the east warehouse, every product",,,
 DOC-377,2025-02-05,email,similar,7,,all,D-050,Claire Dubois; Dan Whitcomb,The D-050 cord will be ten centimetres longer from March,"Same product five months earlier, a detail",,
