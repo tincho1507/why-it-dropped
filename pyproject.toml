@@ -14,6 +14,11 @@ ask = "why_it_dropped.ask:main"
 
 [dependency-groups]
 dev = ["pytest", "ruff"]
+search = [
+    "sentence-transformers==6.3.0",
+    "torch==2.16.0",
+    "transformers==5.27.1",
+]
 
 [build-system]
 requires = ["uv_build"]
