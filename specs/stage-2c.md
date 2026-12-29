@@ -95,3 +95,36 @@ A variant passes if both hold:
 Results by case and run, key documents found, seconds, tokens, tool calls and the type of each
 failure, with the types of stage 2 plus `cut` for the runs that Ollama broke. For case 6, the five
 explanations and queries of each seed. No setting is changed after seeing results.
+
+## Results
+
+No variant passes. **Decision: the comparison of techniques is closed.**
+
+| | Reference, original | Reference, corrected | A. Hybrid | B. Hybrid and explanations |
+| --- | --- | --- | --- | --- |
+| Cases 1 to 8, solved of 24 | 13 | 16 | 16 | 15 |
+| Needed to pass | | | 20 | 20 |
+| Cases 9 and 10, right of 6 | 6 | 6 | 4 | 3 |
+| Runs with both key documents, of 24 | | 14 | 11 | 12 |
+| Average seconds | | 130 | 169 | 136 |
+| Average tokens, read / written | | 49,411 / 3,362 | 48,193 / 3,165 | 40,230 / 2,788 |
+| Average tool calls | | 13.8 | 13.6 | 13.8 |
+| Failures | | 8 search | 8 search, 2 limit | 9 search, 3 reasoning |
+
+Solved runs of 3, by case:
+
+| Case | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Reference, corrected | 3 | 2 | 3 | 2 | 2 | 0 | 1 | 3 | 3 | 3 |
+| A | 1 | 2 | 3 | 1 | 3 | 2 | 1 | 3 | 2 | 2 |
+| B | 1 | 1 | 3 | 3 | 3 | 2 | 0 | 2 | 2 | 1 |
+
+- Ollama cut none of the 61 runs, so nothing was repeated.
+- The new run of case 2, seed 3, was solved. With cases 5/1 and 5/2 it takes the reference from 13
+  to 16.
+- Six runs ended at the limit of calls: A in 4/1, 6/2, 9/1 and 10/3, and B in 6/3 and 8/3. Those of
+  4/1, 6/2, 6/3 and 8/3 count as search failures because a key document was missing.
+- In B 6/3 and 8/3 the model asked for the explanations with 4 and 3 calls left. The five searches
+  did not fit and never ran.
+
+Runs are written as case/seed. The records are in `runs/stage-2c/`.
