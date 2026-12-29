@@ -2,11 +2,12 @@
 
 import argparse
 import json
+import random
 from datetime import datetime
 from functools import partial
 from pathlib import Path
 
-from why_it_dropped import ollama
+from why_it_dropped import ollama, tracing
 from why_it_dropped.agent import SYSTEMS
 from why_it_dropped.documents import load_documents
 from why_it_dropped.grade import grade
@@ -15,6 +16,13 @@ from why_it_dropped.tools import Tools
 
 ROOT = Path(__file__).resolve().parents[2]
 MAX_ATTEMPTS = 2  # A case is repeated only when Ollama itself fails.
+
+
+def documents_in_hand(case: dict, seed: int) -> list[str]:
+    """Return the key documents plus the ones that rule out the rival, shuffled."""
+    ids = sorted({*case["key_docs"], *case.get("rival", {}).get("ruled_out_by", [])})
+    random.Random(f"{case['id']}-{seed}").shuffle(ids)
+    return ids
 
 
 def main() -> None:
@@ -36,10 +44,13 @@ def main() -> None:
     for case in cases:
         if args.cases and case["id"] not in args.cases:
             continue
+        system = SYSTEMS[args.system]
+        if args.system == "in_hand":
+            if not case["key_docs"]:
+                continue  # Cases 9 and 10 have no documents to hand over.
+            system = partial(system, doc_ids=documents_in_hand(case, args.seed))
         for attempt in range(1, MAX_ATTEMPTS + 1):
-            run = SYSTEMS[args.system](
-                case["question"], tools, partial(ollama.chat, seed=args.seed)
-            )
+            run = system(case["question"], tools, partial(ollama.chat, seed=args.seed))
             verdict = grade(case, run)
             record = {
                 "case_id": case["id"],
@@ -56,6 +67,7 @@ def main() -> None:
             }
             with output.open("a", encoding="utf-8") as file:
                 file.write(json.dumps(record, ensure_ascii=False) + "\n")
+            tracing.send(record)  # After the record is on disk, and it never raises.
             print(
                 f"case {case['id']:>2} {verdict['reason']:<20} {run['seconds']:>6}s"
                 f" {len(run['tool_calls']):>2} calls {run['output_tokens']:>6} output tokens",

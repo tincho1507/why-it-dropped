@@ -155,6 +155,13 @@ full, shuffled, and with no note about which is which.
 Phoenix runs locally and shows each model call, SQL query, search and opened document. The JSONL
 file stays the official record. It is written first, and no Phoenix error may stop or change a run.
 
+- `scripts/phoenix.sh` starts Phoenix 23.4.0 in an isolated environment, on this machine only.
+- Each trace is built from the finished record, after its line is in the JSONL file. If Phoenix was
+  off, `python -m why_it_dropped.tracing runs/<file>.jsonl` sends the runs later.
+- For this, each run also records when every model and tool call started and ended. The prompt,
+  the tools and the limits of the agent are the same as in stage 1, and a test compares the prompt
+  with the one in the stage 1 records.
+
 ## Decision
 
 All three conditions are measured on cases 1 to 8.

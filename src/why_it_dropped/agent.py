@@ -1,8 +1,11 @@
-"""The agent and the two controls. All three share the model, the codes and the answer format."""
+"""The agent, its version with the documents in hand and the two controls.
+
+All share the model, the codes and the answer format.
+"""
 
 import json
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from pathlib import Path
 
 from why_it_dropped import ollama
@@ -40,6 +43,19 @@ SEARCH_METHOD = f"""\
 You get the question and the documents that a search returned for it. You cannot search again. \
 Some documents may be irrelevant. Limit: {MAX_SECONDS // 60} minutes."""
 
+IN_HAND_METHOD = f"""\
+You have a SQLite database, and you get the question together with some internal documents. The \
+database shows what happened; the documents may explain why. You cannot search for other documents.
+
+Work like this:
+1. Confirm with SQL what changed, where and when.
+2. Read the documents for explanations.
+3. Discard explanations that do not match the dates, the zone or the product.
+4. Answer.
+
+Limits: {MAX_TOOL_CALLS} tool calls and {MAX_SECONDS // 60} minutes. Asking for one more call than \
+that ends the case with no answer."""
+
 FULL_RULES = """\
 How your answer is graded:
 - The cause code must be correct.
@@ -73,6 +89,7 @@ def _converse(
     system: str, user: str, specs: list[dict], tools: Tools, chat: Chat
 ) -> dict[str, object]:
     """Run the loop until the model answers or a limit stops it."""
+    started_at = time.time()
     start = time.monotonic()
     deadline = start + MAX_SECONDS
     messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
@@ -82,6 +99,7 @@ def _converse(
     answer, stop, detail = None, None, ""
 
     while stop is None:
+        asked = time.monotonic() - start
         try:
             reply, usage = chat(messages, specs, deadline)
         except ollama.DeadlineReached:
@@ -93,7 +111,15 @@ def _converse(
         except ollama.OllamaError as error:
             stop, detail = "ollama_error", str(error)
             break
-        turns.append({**usage, "elapsed_seconds": round(time.monotonic() - start, 1)})
+        answered = time.monotonic() - start
+        turns.append(
+            {
+                **usage,
+                "elapsed_seconds": round(answered, 1),
+                "start_seconds": round(asked, 3),
+                "end_seconds": round(answered, 3),
+            }
+        )
         messages.append(reply)
         if not reply.get("tool_calls"):
             answer, stop = reply["content"], "answered"
@@ -103,8 +129,18 @@ def _converse(
                 stop = "tool_limit"
                 break
             name, arguments = request["function"]["name"], request["function"]["arguments"]
+            called = time.monotonic() - start
             result = tools.call(name, arguments) if name in allowed else f"Unknown tool: {name}"
-            calls.append({"tool": name, "arguments": arguments, "result": result})
+            calls.append(
+                {
+                    "tool": name,
+                    "arguments": arguments,
+                    "result": result,
+                    "turn": len(turns) - 1,
+                    "start_seconds": round(called, 3),
+                    "end_seconds": round(time.monotonic() - start, 3),
+                }
+            )
             counter = f"[tool call {len(calls)} of {MAX_TOOL_CALLS}]"
             messages.append(
                 {"role": "tool", "tool_name": name, "content": f"{result}\n\n{counter}"}
@@ -114,6 +150,7 @@ def _converse(
         "answer": answer,
         "stop_reason": stop,
         "stop_detail": detail,
+        "started_at": started_at,
         "seconds": round(time.monotonic() - start, 1),
         "prompt_tokens": sum(t["prompt_tokens"] for t in turns),
         "output_tokens": sum(t["output_tokens"] for t in turns),
@@ -127,6 +164,16 @@ def run_agent(question: str, tools: Tools, chat: Chat = ollama.chat) -> dict[str
     """Investigate with SQL and documents."""
     system = _prompt(COMPANY, AGENT_METHOD, f"Database schema:\n{tools.schema}", FULL_RULES)
     return _converse(system, question, [SQL_TOOL, *DOCUMENT_TOOLS], tools, chat)
+
+
+def run_in_hand(
+    question: str, tools: Tools, chat: Chat = ollama.chat, doc_ids: Sequence[str] = ()
+) -> dict[str, object]:
+    """Investigate with SQL and the documents given at the start, in the order given."""
+    texts = "\n\n---\n\n".join(tools.read_doc(doc_id) for doc_id in doc_ids)
+    system = _prompt(COMPANY, IN_HAND_METHOD, f"Database schema:\n{tools.schema}", FULL_RULES)
+    user = f"Question: {question}\n\nDocuments:\n\n{texts}"
+    return {**_converse(system, user, [SQL_TOOL], tools, chat), "in_hand": list(doc_ids)}
 
 
 def run_sql_only(question: str, tools: Tools, chat: Chat = ollama.chat) -> dict[str, object]:
@@ -144,4 +191,9 @@ def run_single_search(question: str, tools: Tools, chat: Chat = ollama.chat) -> 
     return {**_converse(system, user, [], tools, chat), "retrieved": found}
 
 
-SYSTEMS = {"agent": run_agent, "sql_only": run_sql_only, "single_search": run_single_search}
+SYSTEMS = {
+    "agent": run_agent,
+    "in_hand": run_in_hand,
+    "sql_only": run_sql_only,
+    "single_search": run_single_search,
+}
